@@ -187,8 +187,8 @@
     "blocks": [
       {
         "title": "Quick Install",
-        "ariaLabel": "Copy install command",
-        "code": "# One-line installer (macOS, optional skhd)\ncurl -fsSL https://murkatimka.github.io/install.sh | sh -s -- bspm\n\n# Or build from source\ngit clone https://github.com/murkatimka/bspm\ncd bspm && make && make test"
+        "ariaLabel": "Copy bspm install command",
+        "code": "curl -fsSL https://murkatimka.github.io/install.sh | sh -s -- bspm"
       },
       {
         "title": "~/.config/bspm/bspmrc",
