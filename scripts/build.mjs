@@ -138,6 +138,58 @@ function renderThemeVars(palette) {
   ].join('\n');
 }
 
+let _ghStatsCache = null;
+function loadGithubStats() {
+  if (_ghStatsCache !== null) return _ghStatsCache;
+  const statsPath = path.join(ROOT, 'data', 'github-stats.json');
+  if (!fs.existsSync(statsPath)) {
+    _ghStatsCache = {};
+    return _ghStatsCache;
+  }
+  try {
+    const raw = JSON.parse(fs.readFileSync(statsPath, 'utf8'));
+    const map = {};
+    for (const [k, v] of Object.entries((raw && raw.repos) || {})) {
+      map[k.toLowerCase()] = v;
+    }
+    _ghStatsCache = map;
+  } catch {
+    _ghStatsCache = {};
+  }
+  return _ghStatsCache;
+}
+
+function resolveGithubVersion(repoUrl, fallback) {
+  if (typeof repoUrl !== 'string') return fallback;
+  const m = repoUrl.match(/github\.com\/([^/]+\/[^/?#]+)/i);
+  if (!m) return fallback;
+  const slug = m[1].replace(/\.git$/i, '').toLowerCase();
+  const entry = loadGithubStats()[slug];
+  return (entry && entry.releaseTag) ? entry.releaseTag : fallback;
+}
+
+function replaceVersionTokens(node, version) {
+  if (Array.isArray(node)) {
+    for (let i = 0; i < node.length; i++) {
+      if (typeof node[i] === 'string') {
+        node[i] = node[i].replace(/\{\{APP_VERSION\}\}/g, version);
+      } else if (node[i] && typeof node[i] === 'object') {
+        replaceVersionTokens(node[i], version);
+      }
+    }
+    return;
+  }
+  if (node && typeof node === 'object') {
+    for (const k of Object.keys(node)) {
+      if (typeof node[k] === 'string') {
+        node[k] = node[k].replace(/\{\{APP_VERSION\}\}/g, version);
+      } else if (node[k] && typeof node[k] === 'object') {
+        replaceVersionTokens(node[k], version);
+      }
+    }
+  }
+}
+
 function renderEcosystem(ecoData, currentSlug) {
   assertFields(ecoData, ['apps'], 'ecosystem.json');
   const sorted = [...ecoData.apps].sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -193,6 +245,8 @@ function buildApp(slug) {
   }
 
   const app = JSON.parse(fs.readFileSync(appJsonPath, 'utf8'));
+  app.version = resolveGithubVersion(app.links && app.links.github, app.version);
+  replaceVersionTokens(app, app.version);
   assertFields(app, ['slug', 'name', 'version', 'palette', 'meta', 'links', 'brand', 'nav', 'hero', 'telemetry', 'architecture', 'install', 'ecosystem', 'footer'], slug + '/app.json');
   assertFields(app.meta, ['title', 'description', 'ogTitle', 'ogDescription', 'ogUrl'], slug + '/app.json#meta');
   assertFields(app.links, ['github'], slug + '/app.json#links');
@@ -225,7 +279,7 @@ function buildApp(slug) {
 
   const archMobile = fs.readFileSync(path.join(appDir, 'arch-mobile.svg'), 'utf8');
   const archDesktop = fs.readFileSync(path.join(appDir, 'arch-desktop.svg'), 'utf8');
-  const benchHtml = fs.existsSync(path.join(appDir, 'bench.html'))
+  let benchHtml = fs.existsSync(path.join(appDir, 'bench.html'))
     ? fs.readFileSync(path.join(appDir, 'bench.html'), 'utf8')
     : '';
 
@@ -233,7 +287,14 @@ function buildApp(slug) {
     ? path.resolve(ROOT, app.ecosystemFile)
     : path.join(ROOT, 'data', 'ecosystem.json');
   const ecoData = JSON.parse(fs.readFileSync(ecoPath, 'utf8'));
+  for (const ecoApp of (ecoData.apps || [])) {
+    if (ecoApp && ecoApp.repoUrl && ecoApp.status !== 'wip') {
+      ecoApp.version = resolveGithubVersion(ecoApp.repoUrl, ecoApp.version);
+    }
+  }
 
+  if (typeof playgroundHtml === 'string') playgroundHtml = playgroundHtml.replace(/\{\{APP_VERSION\}\}/g, escapeHtml(app.version));
+  if (typeof benchHtml === 'string') benchHtml = benchHtml.replace(/\{\{APP_VERSION\}\}/g, escapeHtml(app.version));
   const brandIcon = app.brand.iconSvg.replace(/\{\{ACCENT\}\}/g, app.palette.accent);
   const faviconSvg = app.brand.faviconSvg.replace(/\{\{ACCENT\}\}/g, app.palette.accent);
   const faviconDataUri = encodeSvgDataUri(faviconSvg);
