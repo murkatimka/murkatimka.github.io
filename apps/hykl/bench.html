@@ -1,0 +1,56 @@
+<section id="benchmark" class="section" aria-labelledby="sec-bench-title">
+  <div class="section-head mono">
+    <h2 id="sec-bench-title" class="section-kicker"><span>01</span> / BENCHMARK &amp; ARENA MEMORY</h2>
+    <div class="section-meta">/USR/BIN · 924 ENTRIES · APPLE SILICON</div>
+  </div>
+  <div class="hykl-bench-grid">
+    <div class="hykl-bench-card">
+      <div class="hykl-bench-title mono">Frame Budget Comparison (ms)</div>
+      <svg viewBox="0 0 460 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hykl 2.34 ms total time versus 120 Hz and 60 Hz frame budgets">
+        <line x1="120" y1="22" x2="120" y2="140" stroke="var(--line-strong)" stroke-width="1"/>
+        <line x1="270" y1="22" x2="270" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="420" y1="22" x2="420" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <text x="0" y="47" font-family="var(--mono)" font-size="11" fill="var(--ink)" font-weight="600">Hykl Total</text>
+        <rect x="120" y="32" width="39" height="22" fill="var(--accent)"/>
+        <rect x="159" y="32" width="4" height="22" fill="var(--ink)"/>
+        <text x="171" y="47" font-family="var(--mono)" font-size="11" fill="var(--ink)">2.34 ms (2.16 read + 0.18 sort)</text>
+
+        <text x="0" y="87" font-family="var(--mono)" font-size="11" fill="var(--muted)">120 Hz Budget</text>
+        <rect x="120" y="72" width="150" height="22" fill="var(--surface-alt)" stroke="var(--line-strong)" stroke-width="1"/>
+        <text x="278" y="87" font-family="var(--mono)" font-size="11" fill="var(--muted)">8.33 ms</text>
+
+        <text x="0" y="127" font-family="var(--mono)" font-size="11" fill="var(--muted)">60 Hz Budget</text>
+        <rect x="120" y="112" width="300" height="22" fill="var(--surface-alt)" stroke="var(--line-strong)" stroke-width="1"/>
+        <text x="355" y="127" font-family="var(--mono)" font-size="11" fill="var(--muted)">16.67 ms</text>
+
+        <text x="120" y="160" font-family="var(--mono)" font-size="10" fill="var(--muted)">0 ms</text>
+        <text x="255" y="160" font-family="var(--mono)" font-size="10" fill="var(--muted)">8.33 ms</text>
+        <text x="392" y="160" font-family="var(--mono)" font-size="10" fill="var(--muted)">16.67 ms</text>
+      </svg>
+    </div>
+
+    <div class="hykl-bench-card">
+      <div class="hykl-bench-title mono">Linear Arena Slab (7.72 KB Contiguous)</div>
+      <svg viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="7.72 KB contiguous linear arena memory layout for 924 directory entries">
+        <rect x="2" y="24" width="456" height="46" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+
+        <rect x="2" y="24" width="210" height="46" fill="var(--accent)"/>
+        <text x="12" y="45" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--accent-ink)">METADATA STRUCTS</text>
+        <text x="12" y="60" font-family="var(--mono)" font-size="10" fill="var(--accent-ink)">3.55 KB · 924 entries</text>
+
+        <rect x="212" y="24" width="168" height="46" fill="var(--surface-alt)" stroke="var(--line-strong)" stroke-width="1"/>
+        <text x="222" y="45" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--ink)">STRING POOL</text>
+        <text x="222" y="60" font-family="var(--mono)" font-size="10" fill="var(--muted)">2.89 KB · UTF-8</text>
+
+        <rect x="380" y="24" width="78" height="46" fill="var(--bg)" stroke="var(--line-strong)" stroke-width="1"/>
+        <text x="388" y="45" font-family="var(--mono)" font-size="10" font-weight="600" fill="var(--ink)">INDEX</text>
+        <text x="388" y="60" font-family="var(--mono)" font-size="10" fill="var(--muted)">1.28 KB</text>
+
+        <line x1="2" y1="88" x2="458" y2="88" stroke="var(--line)" stroke-width="1"/>
+        <text x="2" y="109" font-family="var(--mono)" font-size="11" fill="var(--ink)">Single contiguous slab · O(1) bulk reset on directory change</text>
+        <text x="2" y="130" font-family="var(--mono)" font-size="10" fill="var(--muted)">0 per-file malloc() calls · 0 heap fragmentation · ~8.5 bytes overhead/entry</text>
+      </svg>
+    </div>
+  </div>
+</section>

@@ -33,6 +33,10 @@
       "href": "#playground"
     },
     {
+      "label": "Benchmark",
+      "href": "#benchmark"
+    },
+    {
       "label": "Architecture",
       "href": "#architecture"
     },
@@ -56,7 +60,7 @@
         "code": "AppKit"
       },
       {
-        "text": " UI, zero external dependencies. Flat 1px geometry for Universal Binary ("
+        "text": " UI, zero external dependencies. Strictly flat 1px geometry for Universal Binary ("
       },
       {
         "code": "arm64/x86_64"
@@ -104,13 +108,13 @@
     }
   ],
   "architecture": {
-    "meta": "C17 core → Obj-C AppKit UI → IPC · /usr/bin · 924 entries",
+    "meta": "C17 core → Obj-C AppKit UI → IPC · Unix-way · zero Electron",
     "principles": [
       {
-        "title": "Dual-Pane, Tabs & Live Filter",
+        "title": "Dual-Pane & Tabs",
         "body": [
           {
-            "text": "Symmetric left and right panes with independent tab stacks, instant directory switching, and live incremental filtering via "
+            "text": "Symmetric left/right panes with independent tab stacks, instant directory switching, and live incremental filtering via "
           },
           {
             "code": "/"
@@ -121,57 +125,93 @@
         ]
       },
       {
-        "title": "7.72 KB Linear Arena & Safe Archives",
+        "title": "Layout-Independent Keymap",
         "body": [
           {
-            "text": "Single contiguous arena slab (~8.5 bytes overhead/entry, zero per-file "
-          },
-          {
-            "code": "malloc()"
-          },
-          {
-            "text": " calls) paired with "
-          },
-          {
-            "code": "bsdtar"
-          },
-          {
-            "text": " inspection and zip-bomb entry/ratio guards."
-          }
-        ]
-      },
-      {
-        "title": "Keycode Router, Quick Look & hykl://",
-        "body": [
-          {
-            "text": "Physical keycode routing across EN, RU, and UA layouts with "
+            "text": "Routes physical hardware keycodes across EN, RU, and UA keyboard layouts. Includes custom shortcut bindings and an instant "
           },
           {
             "code": "?"
           },
           {
-            "text": " help, "
+            "text": " cheat-sheet overlay."
+          }
+        ]
+      },
+      {
+        "title": "Safe Archive Inspection",
+        "body": [
+          {
+            "text": "Inspect "
           },
           {
-            "code": "Space"
+            "code": ".zip"
           },
           {
-            "text": " Quick Look, "
+            "text": " and "
+          },
+          {
+            "code": ".tar.*"
+          },
+          {
+            "text": " archives inline via native "
+          },
+          {
+            "code": "bsdtar"
+          },
+          {
+            "text": " with strict entry-count and decompression-ratio zip-bomb guards."
+          }
+        ]
+      },
+      {
+        "title": "Spotlight + Recursive Walk",
+        "body": [
+          {
+            "text": "Press "
+          },
+          {
+            "code": "f"
+          },
+          {
+            "text": " to query indexed macOS Spotlight metadata or fall back to a deterministic C17 recursive filesystem walk."
+          }
+        ]
+      },
+      {
+        "title": "Batch Rename & Quick Look",
+        "body": [
+          {
+            "text": "Multi-file pattern renaming via "
           },
           {
             "code": "Cmd+Shift+B"
           },
           {
-            "text": " batch rename, Spotlight + recursive search, and "
+            "text": " and native macOS Quick Look previews on "
           },
           {
-            "code": "hykl://"
+            "code": "Space"
           },
           {
-            "text": " / "
+            "text": " with zero third-party codecs."
+          }
+        ]
+      },
+      {
+        "title": "Live Theme Sync & IPC",
+        "body": [
+          {
+            "text": "6 built-in themes synchronized automatically through "
           },
           {
             "code": "~/.config/hykl/theme"
+          },
+          {
+            "text": ", plus external directory opening via "
+          },
+          {
+            "code": "hykl://"
           },
           {
             "text": "."
@@ -196,7 +236,7 @@
       {
         "title": "Default Keybindings",
         "ariaLabel": "Copy default keybindings",
-        "code": "j / k          move selection down / up\nTab / h / l    switch active pane\n/              live incremental filter\nSpace          Quick Look preview\nf              Spotlight + recursive search\nCmd+Shift+B    Batch Rename\n?              keymap cheat-sheet overlay"
+        "code": "j / k          move selection down / up\nh / l          switch pane A / B\n/              live incremental filter\nSpace          Quick Look preview\nf              Spotlight + recursive search\nCmd+Shift+B    Batch Rename\n?              keymap cheat-sheet overlay"
       }
     ],
     "note": [

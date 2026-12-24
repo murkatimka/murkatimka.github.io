@@ -194,8 +194,8 @@ function buildApp(slug) {
   if (app.telemetry.length !== 4) {
     throw new Error(slug + ': telemetry must contain exactly 4 cells');
   }
-  if (app.architecture.principles.length !== 3) {
-    throw new Error(slug + ': architecture.principles must contain exactly 3 items');
+  if (app.architecture.principles.length !== 3 && app.architecture.principles.length !== 6) {
+    throw new Error(slug + ': architecture.principles must contain 3 or 6 items');
   }
   if (app.install.blocks.length < 1 || app.install.blocks.length > 3) {
     throw new Error(slug + ': install.blocks must contain 1 to 3 items');
@@ -217,6 +217,9 @@ function buildApp(slug) {
 
   const archMobile = fs.readFileSync(path.join(appDir, 'arch-mobile.svg'), 'utf8');
   const archDesktop = fs.readFileSync(path.join(appDir, 'arch-desktop.svg'), 'utf8');
+  const benchHtml = fs.existsSync(path.join(appDir, 'bench.html'))
+    ? fs.readFileSync(path.join(appDir, 'bench.html'), 'utf8')
+    : '';
 
   const ecoPath = app.ecosystemFile
     ? path.resolve(ROOT, app.ecosystemFile)
@@ -300,6 +303,9 @@ function buildApp(slug) {
     '{{HERO_KICKER_REST}}': escapeHtml(app.hero.kickerRest),
     '{{HERO_TITLE}}': escapeHtml(app.hero.title),
     '{{TELEMETRY_ARIA}}': escapeHtml(app.telemetryAria || (app.name + ' specifications')),
+    '{{ARCH_NUM}}': benchHtml ? '02' : '01',
+    '{{INSTALL_NUM}}': benchHtml ? '03' : '02',
+    '{{ECO_NUM}}': benchHtml ? '04' : '03',
     '{{ARCH_META}}': escapeHtml(app.architecture.meta),
     '{{INSTALL_META}}': escapeHtml(app.install.meta),
     '{{ECO_META}}': escapeHtml(app.ecosystem.meta || ecoData.suiteName || 'Native macOS toolchain'),
@@ -320,6 +326,7 @@ function buildApp(slug) {
     '<!-- SLOT:HERO_ACTIONS -->': heroActionsHtml,
     '<!-- SLOT:STAGE -->': stageHtml,
     '<!-- SLOT:TELEMETRY -->': telemetryHtml,
+    '<!-- SLOT:BENCHMARKS -->': benchHtml,
     '<!-- SLOT:ARCH_MOBILE -->': archMobile,
     '<!-- SLOT:ARCH_DESKTOP -->': archDesktop,
     '<!-- SLOT:SHOT_SLOT -->': shotHtml,

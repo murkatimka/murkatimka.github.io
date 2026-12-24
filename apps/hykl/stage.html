@@ -1,87 +1,107 @@
-<div class="stage-frame mono" id="hyklStage" data-hotkeys="viewport">
-  <div class="menubar">
-    <div class="ws-tabs" role="tablist" aria-label="Active pane">
-      <button type="button" class="ws-btn active" role="tab" aria-selected="true" data-select-pane="0">Pane A</button>
-      <button type="button" class="ws-btn" role="tab" aria-selected="false" data-select-pane="1">Pane B</button>
+<div class="hykl-stage mono" id="hyklStage" data-hykl-theme="braun-graphite">
+  <div class="hykl-theme-bar">
+    <div class="hykl-theme-bar-head">
+      <span>~/.config/hykl/theme</span>
+      <span id="hyklThemeReadout">braun-graphite</span>
     </div>
-    <div class="menubar-right">
-      <span id="hyklStatus" class="menubar-status" role="status" aria-live="polite" aria-atomic="true">A: /Users/murka/src/hykl · 8 entries</span>
-    </div>
-  </div>
-
-  <div class="stage-body hykl-panes">
-    <div class="hykl-pane is-active" data-pane="0">
-      <div class="pane-tabs" id="tabs-0"></div>
-      <div class="pane-path">
-        <span class="pane-path-text" id="path-0"></span>
-        <span class="pane-badge" id="badge-0">FOCUS</span>
-      </div>
-      <div class="pane-list" id="list-0" role="listbox" aria-label="Left Pane Files"></div>
-      <div class="pane-foot">
-        <span id="foot-left-0"></span>
-        <span id="foot-right-0"></span>
-      </div>
-    </div>
-
-    <div class="hykl-pane" data-pane="1">
-      <div class="pane-tabs" id="tabs-1"></div>
-      <div class="pane-path">
-        <span class="pane-path-text" id="path-1"></span>
-        <span class="pane-badge" id="badge-1">IDLE</span>
-      </div>
-      <div class="pane-list" id="list-1" role="listbox" aria-label="Right Pane Files"></div>
-      <div class="pane-foot">
-        <span id="foot-left-1"></span>
-        <span id="foot-right-1"></span>
-      </div>
+    <div class="hykl-theme-grid" role="group" aria-label="Simulator theme switcher">
+      <button type="button" class="hykl-theme-btn active" data-theme-id="braun-graphite" aria-pressed="true"><span class="hykl-theme-dot" style="background:#D92D20;"></span>Braun Graphite</button>
+      <button type="button" class="hykl-theme-btn" data-theme-id="green-terminal" aria-pressed="false"><span class="hykl-theme-dot" style="background:#00E65B;"></span>Green Terminal</button>
+      <button type="button" class="hykl-theme-btn" data-theme-id="nord" aria-pressed="false"><span class="hykl-theme-dot" style="background:#88C0D0;"></span>Nord</button>
+      <button type="button" class="hykl-theme-btn" data-theme-id="carbon-mono" aria-pressed="false"><span class="hykl-theme-dot" style="background:#FFFFFF;"></span>Carbon Mono</button>
+      <button type="button" class="hykl-theme-btn" data-theme-id="solarized-paper" aria-pressed="false"><span class="hykl-theme-dot" style="background:#F4F3EE;"></span>Solarized Paper</button>
+      <button type="button" class="hykl-theme-btn" data-theme-id="one-bit" aria-pressed="false"><span class="hykl-theme-dot" style="background:#000000;"></span>1-Bit</button>
     </div>
   </div>
 
-  <div class="filter-bar" id="filterBar">
-    <span class="filter-prompt">/</span>
-    <input type="text" class="filter-input" id="filterInput" placeholder="Filter active pane..." aria-label="Filter active pane" />
-    <button type="button" class="ctrl-btn" id="filterClearBtn">Esc</button>
-  </div>
-
-  <div class="quicklook-drawer" id="quickLookDrawer">
-    <div class="ql-head">
-      <span>QUICK LOOK // <strong id="qlTitle">file</strong></span>
-      <button type="button" class="ctrl-btn" id="qlCloseBtn">Close [Space]</button>
+  <div class="hykl-window" id="miniHykl" tabindex="0" aria-label="Interactive Hykl dual-pane file manager simulator">
+    <div class="hykl-titlebar">
+      <span class="hykl-dots" aria-hidden="true">
+        <span class="hykl-dot active"></span>
+        <span class="hykl-dot"></span>
+        <span class="hykl-dot"></span>
+      </span>
+      <span class="hykl-win-meta">HYKL · NATIVE MINIMAL · EN/RU/UA KEYCODE ROUTER</span>
     </div>
-    <pre class="ql-code" id="qlBody"></pre>
-  </div>
 
-  <div class="control-strip">
-    <div class="control-btns hykl-ctrl-btns">
-      <button type="button" class="ctrl-btn" data-action="down" aria-label="Move selection down (J)"><kbd>J</kbd> Down</button>
-      <button type="button" class="ctrl-btn" data-action="up" aria-label="Move selection up (K)"><kbd>K</kbd> Up</button>
-      <button type="button" class="ctrl-btn" data-action="switch" aria-label="Switch active pane (Tab)"><kbd>Tab</kbd> Pane</button>
-      <button type="button" class="ctrl-btn" data-action="filter" aria-label="Live incremental filter (/)"><kbd>/</kbd> Filter</button>
-      <button type="button" class="ctrl-btn" data-action="quicklook" aria-label="Quick Look preview (Space)"><kbd>Spc</kbd> Quick Look</button>
+    <div class="hykl-mobile-switch" role="tablist" aria-label="Active Pane">
+      <button type="button" class="hykl-pane-toggle active" role="tab" aria-selected="true" data-select-pane="0">PANE A: ~/src/hykl</button>
+      <button type="button" class="hykl-pane-toggle" role="tab" aria-selected="false" data-select-pane="1">PANE B: /usr/bin</button>
     </div>
-    <div class="focus-hint">
-      J / K move · Tab / H / L pane · / filter · Space Quick Look ·
-      <button type="button" class="inline-link-btn" data-action="help">? Keymap (EN/RU/UA)</button>
-    </div>
-  </div>
 
-  <div class="help-overlay" id="helpOverlay" role="dialog" aria-label="Keymap Cheat Sheet">
-    <div>
-      <div class="help-head">
-        <span>HYKL KEYMAP // PHYSICAL KEYCODE ROUTER (EN / RU / UA)</span>
-        <button type="button" class="ctrl-btn" id="helpCloseBtn">Close [Esc]</button>
+    <div class="hykl-panes">
+      <div class="hykl-pane is-active" data-pane="0">
+        <div class="hykl-pane-tabs" id="hykl-tabs-0"></div>
+        <div class="hykl-pane-path">
+          <span class="hykl-pane-path-text" id="hykl-path-0"></span>
+          <span class="hykl-pane-badge" id="hykl-badge-0">FOCUS</span>
+        </div>
+        <div class="hykl-pane-list" id="hykl-list-0" role="listbox" aria-label="Left Pane Files"></div>
+        <div class="hykl-pane-foot">
+          <span id="hykl-foot-left-0"></span>
+          <span id="hykl-foot-right-0"></span>
+        </div>
       </div>
-      <div class="help-grid">
-        <div class="help-row"><span>Move selection down / up</span><kbd>J / K</kbd></div>
-        <div class="help-row"><span>Switch active pane</span><kbd>Tab / H / L</kbd></div>
-        <div class="help-row"><span>Live incremental filter</span><kbd>/</kbd></div>
-        <div class="help-row"><span>Quick Look preview</span><kbd>Space</kbd></div>
-        <div class="help-row"><span>Spotlight + recursive search</span><kbd>F</kbd></div>
-        <div class="help-row"><span>Batch Rename</span><kbd>Cmd+Shift+B</kbd></div>
-        <div class="help-row"><span>Theme switcher (masthead)</span><kbd>Graphite / Paper</kbd></div>
-        <div class="help-row"><span>Toggle this keymap overlay</span><kbd>?</kbd></div>
+
+      <div class="hykl-pane" data-pane="1">
+        <div class="hykl-pane-tabs" id="hykl-tabs-1"></div>
+        <div class="hykl-pane-path">
+          <span class="hykl-pane-path-text" id="hykl-path-1"></span>
+          <span class="hykl-pane-badge" id="hykl-badge-1">IDLE</span>
+        </div>
+        <div class="hykl-pane-list" id="hykl-list-1" role="listbox" aria-label="Right Pane Files"></div>
+        <div class="hykl-pane-foot">
+          <span id="hykl-foot-left-1"></span>
+          <span id="hykl-foot-right-1"></span>
+        </div>
       </div>
     </div>
-    <div class="focus-hint">Physical keycodes ensure shortcuts work identically across EN, RU, and UA keyboard layouts.</div>
+
+    <div class="hykl-filter-bar" id="hyklFilterBar">
+      <span class="hykl-filter-prompt">/</span>
+      <input type="text" class="hykl-filter-input" id="hyklFilterInput" placeholder="Filter active pane..." aria-label="Filter active pane" />
+      <button type="button" class="hykl-key-btn" id="hyklFilterClearBtn">Esc</button>
+    </div>
+
+    <div class="hykl-quicklook-drawer" id="hyklQuickLookDrawer">
+      <div class="hykl-ql-head">
+        <span>QUICK LOOK // <strong id="hyklQlTitle">file</strong></span>
+        <button type="button" class="hykl-key-btn" id="hyklQlCloseBtn">Close [Space]</button>
+      </div>
+      <pre class="hykl-ql-code" id="hyklQlBody"></pre>
+    </div>
+
+    <div class="hykl-keybar">
+      <div class="hykl-keybar-btns">
+        <button type="button" class="hykl-key-btn" data-action="down"><kbd>j</kbd> Down</button>
+        <button type="button" class="hykl-key-btn" data-action="up"><kbd>k</kbd> Up</button>
+        <button type="button" class="hykl-key-btn" data-action="switch"><kbd>h/l</kbd> Pane</button>
+        <button type="button" class="hykl-key-btn" data-action="filter"><kbd>/</kbd> Filter</button>
+        <button type="button" class="hykl-key-btn" data-action="quicklook"><kbd>Space</kbd> Quick Look</button>
+        <button type="button" class="hykl-key-btn" data-action="theme"><kbd>t</kbd> Theme</button>
+        <button type="button" class="hykl-key-btn" data-action="help"><kbd>?</kbd> Keys</button>
+      </div>
+      <div class="hykl-key-hint">Focus simulator for keyboard shortcuts · Esc closes overlays</div>
+    </div>
+
+    <div class="hykl-help-overlay" id="hyklHelpOverlay" role="dialog" aria-label="Keymap Cheat Sheet">
+      <div>
+        <div class="hykl-help-head">
+          <span>HYKL KEYMAP // PHYSICAL KEYCODE ROUTER (EN / RU / UA)</span>
+          <button type="button" class="hykl-key-btn" id="hyklHelpCloseBtn">Close [Esc]</button>
+        </div>
+        <div class="hykl-help-grid">
+          <div class="hykl-help-row"><span>Move selection down / up</span><kbd>j / k</kbd></div>
+          <div class="hykl-help-row"><span>Switch active pane</span><kbd>h / l</kbd></div>
+          <div class="hykl-help-row"><span>Live incremental filter</span><kbd>/</kbd></div>
+          <div class="hykl-help-row"><span>Quick Look preview</span><kbd>Space</kbd></div>
+          <div class="hykl-help-row"><span>Spotlight + recursive search</span><kbd>f</kbd></div>
+          <div class="hykl-help-row"><span>Batch Rename</span><kbd>Cmd+Shift+B</kbd></div>
+          <div class="hykl-help-row"><span>Cycle live theme</span><kbd>t</kbd></div>
+          <div class="hykl-help-row"><span>Toggle this keymap overlay</span><kbd>?</kbd></div>
+        </div>
+      </div>
+      <div class="hykl-help-note">Physical keycodes ensure shortcuts work identically across EN, RU, and UA keyboard layouts.</div>
+    </div>
   </div>
 </div>
