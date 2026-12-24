@@ -77,13 +77,13 @@
     ],
     "actions": [
       {
-        "label": "Download Release",
-        "linkKey": "releases",
+        "label": "Install",
+        "href": "#install",
         "primary": true
       },
       {
-        "label": "Source on GitHub",
-        "linkKey": "github",
+        "label": "Release {{APP_VERSION}}",
+        "linkKey": "releases",
         "primary": false
       }
     ]
@@ -224,9 +224,9 @@
     "meta": "Xcode CLT only · Universal Binary arm64/x86_64 · macOS 12+",
     "blocks": [
       {
-        "title": "Quick Install (arm64 + x86_64)",
-        "ariaLabel": "Copy install command",
-        "code": "# One-line installer (macOS 12+)\ncurl -fsSL https://murkatimka.github.io/install.sh | sh -s -- hykl\n\n# Or build from source\ngit clone https://github.com/murkatimka/hykl.git\ncd hykl && make && make install"
+        "title": "Quick Install",
+        "ariaLabel": "Copy Hykl install command",
+        "code": "curl -fsSL https://murkatimka.github.io/install.sh | sh -s -- hykl"
       },
       {
         "title": "Theme Sync & URL Scheme",
