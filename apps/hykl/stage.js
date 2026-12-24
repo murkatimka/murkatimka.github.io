@@ -1,16 +1,50 @@
 (function () {
   'use strict';
 
-  var UI = window.InstrumentUI;
-  var stageEl = document.getElementById('hyklStage');
-  var statusEl = document.getElementById('hyklStatus');
-  var paneSelectBtns = Array.from(stageEl.querySelectorAll('[data-select-pane]'));
-  var filterBar = document.getElementById('filterBar');
-  var filterInput = document.getElementById('filterInput');
-  var quickLookDrawer = document.getElementById('quickLookDrawer');
-  var qlTitle = document.getElementById('qlTitle');
-  var qlBody = document.getElementById('qlBody');
-  var helpOverlay = document.getElementById('helpOverlay');
+  var stage = document.getElementById('hyklStage');
+  var miniHykl = document.getElementById('miniHykl');
+  if (!stage || !miniHykl) return;
+
+  function esc(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  var THEMES = [
+    'braun-graphite',
+    'green-terminal',
+    'nord',
+    'carbon-mono',
+    'solarized-paper',
+    'one-bit'
+  ];
+  var currentThemeIndex = 0;
+
+  var themeReadout = document.getElementById('hyklThemeReadout');
+  var themeButtons = Array.from(stage.querySelectorAll('[data-theme-id]'));
+
+  function applyTheme(themeId) {
+    var idx = THEMES.indexOf(themeId);
+    if (idx === -1) return;
+    currentThemeIndex = idx;
+    stage.setAttribute('data-hykl-theme', themeId);
+    themeReadout.textContent = themeId;
+    themeButtons.forEach(function (btn) {
+      var active = btn.getAttribute('data-theme-id') === themeId;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  themeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(btn.getAttribute('data-theme-id'));
+    });
+  });
 
   var PANE_DATA = [
     {
@@ -83,71 +117,71 @@
   var quickLookOpen = false;
   var helpOpen = false;
 
-  var stageStatus = UI.createStageStatus(statusEl, function () {
-    var tab = PANE_DATA[activePane].tabs[PANE_DATA[activePane].activeTab];
-    var side = activePane === 0 ? 'A' : 'B';
-    return side + ': ' + tab.path + ' · ' + tab.entries.length + ' entries';
-  });
+  var filterBar = document.getElementById('hyklFilterBar');
+  var filterInput = document.getElementById('hyklFilterInput');
+  var quickLookDrawer = document.getElementById('hyklQuickLookDrawer');
+  var qlTitle = document.getElementById('hyklQlTitle');
+  var qlBody = document.getElementById('hyklQlBody');
+  var helpOverlay = document.getElementById('hyklHelpOverlay');
 
   function getVisibleEntries(paneIdx) {
     var tab = PANE_DATA[paneIdx].tabs[PANE_DATA[paneIdx].activeTab];
     if (paneIdx === activePane && filterText.trim() !== '') {
       var q = filterText.trim().toLowerCase();
       return tab.entries.filter(function (item) {
-        return item.name.toLowerCase().includes(q);
+        return item.name.toLowerCase().indexOf(q) !== -1;
       });
     }
     return tab.entries;
   }
 
   function renderMiniHykl() {
-    paneSelectBtns.forEach(function (btn) {
+    stage.querySelectorAll('[data-select-pane]').forEach(function (btn) {
       var idx = parseInt(btn.getAttribute('data-select-pane'), 10);
-      var on = idx === activePane;
-      btn.classList.toggle('active', on);
-      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      var active = idx === activePane;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
     [0, 1].forEach(function (paneIdx) {
-      var paneEl = stageEl.querySelector('[data-pane="' + paneIdx + '"]');
+      var paneEl = stage.querySelector('[data-pane="' + paneIdx + '"]');
       var state = PANE_DATA[paneIdx];
       var tab = state.tabs[state.activeTab];
       var isFocus = paneIdx === activePane;
 
       paneEl.classList.toggle('is-active', isFocus);
 
-      var tabsEl = document.getElementById('tabs-' + paneIdx);
-      tabsEl.innerHTML = state.tabs.map(function (t, i) {
-        return '<button type="button" class="pane-tab' + (i === state.activeTab ? ' active' : '') + '" data-pane-tab="' + paneIdx + ':' + i + '">' + UI.escapeHtml(t.label) + '</button>';
+      document.getElementById('hykl-tabs-' + paneIdx).innerHTML = state.tabs.map(function (t, i) {
+        return '<button type="button" class="hykl-pane-tab' + (i === state.activeTab ? ' active' : '') + '" data-pane-tab="' + paneIdx + ':' + i + '">' + esc(t.label) + '</button>';
       }).join('');
 
-      document.getElementById('path-' + paneIdx).textContent = tab.path;
-      document.getElementById('badge-' + paneIdx).textContent = isFocus ? 'FOCUS' : 'IDLE';
+      document.getElementById('hykl-path-' + paneIdx).textContent = tab.path;
+      document.getElementById('hykl-badge-' + paneIdx).textContent = isFocus ? 'FOCUS' : 'IDLE';
 
       var entries = getVisibleEntries(paneIdx);
       if (state.selected >= entries.length) state.selected = Math.max(0, entries.length - 1);
 
-      var listEl = document.getElementById('list-' + paneIdx);
+      var listEl = document.getElementById('hykl-list-' + paneIdx);
       if (entries.length === 0) {
-        listEl.innerHTML = '<div class="file-row"><span class="file-name" style="color:var(--muted);">No matching entries</span></div>';
+        listEl.innerHTML = '<div class="hykl-file-row"><span class="hykl-file-name" style="color:var(--h-muted);">No matching entries</span></div>';
       } else {
         listEl.innerHTML = entries.map(function (item, i) {
           var sel = i === state.selected;
-          return '<div class="file-row' + (sel ? ' selected' : '') + '" data-row="' + paneIdx + ':' + i + '" role="option" aria-selected="' + (sel ? 'true' : 'false') + '">' +
-            '<span class="file-name">' + UI.escapeHtml(item.name) + '</span>' +
-            '<span class="file-size">' + UI.escapeHtml(item.size) + '</span>' +
-            '<span class="file-perm">' + UI.escapeHtml(item.perm) + '</span>' +
-            '</div>';
+          return '<div class="hykl-file-row' + (sel ? ' selected' : '') + '" data-row="' + paneIdx + ':' + i + '" role="option" aria-selected="' + (sel ? 'true' : 'false') + '">' +
+            '<span class="hykl-file-name">' + esc(item.name) + '</span>' +
+            '<span class="hykl-file-size">' + esc(item.size) + '</span>' +
+            '<span class="hykl-file-perm">' + esc(item.perm) + '</span>' +
+          '</div>';
         }).join('');
       }
 
-      document.getElementById('foot-left-' + paneIdx).textContent = entries.length + ' shown';
-      document.getElementById('foot-right-' + paneIdx).textContent = tab.entries.length + ' entries · ' + tab.time;
+      document.getElementById('hykl-foot-left-' + paneIdx).textContent = entries.length + ' shown';
+      document.getElementById('hykl-foot-right-' + paneIdx).textContent = tab.entries.length + ' entries · ' + tab.time;
     });
 
     if (quickLookOpen) {
-      var curEntries = getVisibleEntries(activePane);
-      var item = curEntries[PANE_DATA[activePane].selected];
+      var vis = getVisibleEntries(activePane);
+      var item = vis[PANE_DATA[activePane].selected];
       if (item) {
         qlTitle.textContent = item.name + ' (' + item.size + ')';
         qlBody.textContent = item.preview;
@@ -156,8 +190,6 @@
         qlBody.textContent = 'No file selected.';
       }
     }
-
-    stageStatus.update();
   }
 
   function moveSelection(delta) {
@@ -181,7 +213,7 @@
     } else {
       filterText = '';
       filterInput.value = '';
-      filterInput.blur();
+      miniHykl.focus();
       renderMiniHykl();
     }
   }
@@ -195,9 +227,10 @@
   function toggleHelp(forceState) {
     helpOpen = typeof forceState === 'boolean' ? forceState : !helpOpen;
     helpOverlay.classList.toggle('open', helpOpen);
+    if (!helpOpen) miniHykl.focus();
   }
 
-  stageEl.addEventListener('click', function (e) {
+  miniHykl.addEventListener('click', function (e) {
     var paneSwitch = e.target.closest('[data-select-pane]');
     if (paneSwitch) {
       switchPane(parseInt(paneSwitch.getAttribute('data-select-pane'), 10));
@@ -206,11 +239,10 @@
 
     var tabBtn = e.target.closest('[data-pane-tab]');
     if (tabBtn) {
-      var parts = tabBtn.getAttribute('data-pane-tab').split(':');
-      var p = parseInt(parts[0], 10);
-      var t = parseInt(parts[1], 10);
+      var tp = tabBtn.getAttribute('data-pane-tab').split(':');
+      var p = parseInt(tp[0], 10);
       activePane = p;
-      PANE_DATA[p].activeTab = t;
+      PANE_DATA[p].activeTab = parseInt(tp[1], 10);
       PANE_DATA[p].selected = 0;
       renderMiniHykl();
       return;
@@ -218,11 +250,11 @@
 
     var rowEl = e.target.closest('[data-row]');
     if (rowEl) {
-      var rParts = rowEl.getAttribute('data-row').split(':');
-      var rp = parseInt(rParts[0], 10);
-      var idx = parseInt(rParts[1], 10);
-      activePane = rp;
-      PANE_DATA[rp].selected = idx;
+      var rp = rowEl.getAttribute('data-row').split(':');
+      var rpIdx = parseInt(rp[0], 10);
+      activePane = rpIdx;
+      PANE_DATA[rpIdx].selected = parseInt(rp[1], 10);
+      miniHykl.focus();
       renderMiniHykl();
       return;
     }
@@ -235,6 +267,7 @@
       else if (act === 'switch') switchPane();
       else if (act === 'filter') toggleFilter();
       else if (act === 'quicklook') toggleQuickLook();
+      else if (act === 'theme') applyTheme(THEMES[(currentThemeIndex + 1) % THEMES.length]);
       else if (act === 'help') toggleHelp();
     }
   });
@@ -245,52 +278,50 @@
     renderMiniHykl();
   });
 
-  document.getElementById('filterClearBtn').addEventListener('click', function () { toggleFilter(false); });
-  document.getElementById('qlCloseBtn').addEventListener('click', function () { toggleQuickLook(false); });
-  document.getElementById('helpCloseBtn').addEventListener('click', function () { toggleHelp(false); });
+  document.getElementById('hyklFilterClearBtn').addEventListener('click', function () { toggleFilter(false); });
+  document.getElementById('hyklQlCloseBtn').addEventListener('click', function () { toggleQuickLook(false); miniHykl.focus(); });
+  document.getElementById('hyklHelpCloseBtn').addEventListener('click', function () { toggleHelp(false); });
 
-  UI.bindStageHotkeys(stageEl, function (e) {
+  // Scoped strictly to #hyklStage so global page scrolling and Tab navigation stay intact
+  stage.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
     if (e.code === 'Escape') {
-      if (helpOpen) { toggleHelp(false); return true; }
-      if (filterOpen) { toggleFilter(false); return true; }
-      if (quickLookOpen) { toggleQuickLook(false); return true; }
-      return false;
+      if (helpOpen) toggleHelp(false);
+      else if (filterOpen) toggleFilter(false);
+      else if (quickLookOpen) { toggleQuickLook(false); miniHykl.focus(); }
+      return;
     }
-    if (document.activeElement === filterInput) return false;
+
+    if (document.activeElement === filterInput) return;
+
+    var onButton = e.target && e.target.tagName === 'BUTTON';
 
     if (e.key === '?' || (e.code === 'Slash' && e.shiftKey)) {
+      e.preventDefault();
       toggleHelp();
-      return true;
-    }
-    if (e.code === 'Slash') {
+    } else if (e.code === 'Slash') {
+      e.preventDefault();
       toggleFilter(true);
-      return true;
-    }
-    if (e.code === 'KeyJ' || e.code === 'ArrowDown') {
+    } else if (e.code === 'KeyJ' || e.code === 'ArrowDown') {
+      e.preventDefault();
       moveSelection(1);
-      return true;
-    }
-    if (e.code === 'KeyK' || e.code === 'ArrowUp') {
+    } else if (e.code === 'KeyK' || e.code === 'ArrowUp') {
+      e.preventDefault();
       moveSelection(-1);
-      return true;
-    }
-    if (e.code === 'Tab') {
-      switchPane();
-      return true;
-    }
-    if (e.code === 'KeyH') {
+    } else if (e.code === 'KeyH') {
+      e.preventDefault();
       switchPane(0);
-      return true;
-    }
-    if (e.code === 'KeyL') {
+    } else if (e.code === 'KeyL') {
+      e.preventDefault();
       switchPane(1);
-      return true;
-    }
-    if (e.code === 'Space') {
+    } else if (e.code === 'Space' && !onButton) {
+      e.preventDefault();
       toggleQuickLook();
-      return true;
+    } else if (e.code === 'KeyT') {
+      e.preventDefault();
+      applyTheme(THEMES[(currentThemeIndex + 1) % THEMES.length]);
     }
-    return false;
   });
 
   renderMiniHykl();

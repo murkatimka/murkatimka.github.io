@@ -1,23 +1,28 @@
-<svg class="arch-mobile" viewBox="0 0 320 340" role="img" aria-label="Hykl vertical 3-layer architecture: C17 core, Objective-C AppKit UI, IPC and sync">
-  <rect x="10" y="8" width="300" height="92" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
-  <rect x="10" y="8" width="4" height="92" fill="var(--accent)"/>
-  <text x="24" y="30" font-size="10.5" font-weight="700" fill="var(--accent-text)">01 // C17 CORE</text>
-  <text x="24" y="50" font-size="11" font-weight="600" fill="var(--ink)">VFS &amp; 7.72 KB Linear Arena</text>
-  <text x="24" y="68" font-size="9.5" fill="var(--muted)">bsdtar safe archive · zip-bomb guard</text>
-  <text x="24" y="84" font-size="9.5" fill="var(--muted)">Spotlight + recursive fs walk</text>
-  <line x1="160" y1="100" x2="160" y2="122" stroke="var(--accent)" stroke-width="1.5"/>
-  <polygon points="155,118 165,118 160,126" fill="var(--accent)"/>
-  <rect x="10" y="128" width="300" height="92" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
-  <rect x="10" y="128" width="4" height="92" fill="var(--ink)"/>
-  <text x="24" y="150" font-size="10.5" font-weight="700" fill="var(--ink)">02 // OBJ-C APPKIT UI</text>
-  <text x="24" y="170" font-size="11" font-weight="600" fill="var(--ink)">Native Minimal (ARC)</text>
-  <text x="24" y="188" font-size="9.5" fill="var(--muted)">Flat 1px hairline views · 0 SwiftUI</text>
-  <text x="24" y="204" font-size="9.5" fill="var(--muted)">Keycode router (EN/RU/UA) + Quick Look</text>
-  <line x1="160" y1="220" x2="160" y2="242" stroke="var(--accent)" stroke-width="1.5"/>
-  <polygon points="155,238 165,238 160,246" fill="var(--accent)"/>
-  <rect x="10" y="248" width="300" height="82" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
-  <rect x="10" y="248" width="4" height="82" fill="var(--muted)"/>
-  <text x="24" y="270" font-size="10.5" font-weight="700" fill="var(--muted)">03 // IPC &amp; SYNC</text>
-  <text x="24" y="290" font-size="11" font-weight="600" fill="var(--ink)">hykl:// &amp; ~/.config/hykl/theme</text>
-  <text x="24" y="308" font-size="9.5" fill="var(--muted)">Universal Binary arm64/x86_64</text>
+<svg class="arch-mobile" viewBox="0 0 340 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hykl vertical 3-layer system architecture">
+  <rect x="10" y="8" width="320" height="102" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="10" y="8" width="4" height="102" fill="var(--accent)"/>
+  <text x="26" y="32" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--accent-text)">01 // C17 CORE</text>
+  <text x="26" y="54" font-family="var(--mono)" font-size="11" fill="var(--ink)">VFS Engine &amp; Linear Arena</text>
+  <text x="26" y="74" font-family="var(--mono)" font-size="10" fill="var(--muted)">bsdtar safe archive (zip-bomb guard)</text>
+  <text x="26" y="92" font-family="var(--mono)" font-size="10" fill="var(--muted)">Spotlight + recursive filesystem walk</text>
+
+  <line x1="170" y1="110" x2="170" y2="136" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="165,132 175,132 170,140" fill="var(--accent)"/>
+
+  <rect x="10" y="142" width="320" height="102" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="10" y="142" width="4" height="102" fill="var(--ink)"/>
+  <text x="26" y="166" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--ink)">02 // OBJ-C APPKIT UI</text>
+  <text x="26" y="188" font-family="var(--mono)" font-size="11" fill="var(--ink)">Flat 1px Hairline Views (ARC)</text>
+  <text x="26" y="208" font-family="var(--mono)" font-size="10" fill="var(--muted)">Physical Keycode Router (EN/RU/UA)</text>
+  <text x="26" y="226" font-family="var(--mono)" font-size="10" fill="var(--muted)">Quick Look Panel &amp; Batch Rename</text>
+
+  <line x1="170" y1="244" x2="170" y2="270" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="165,266 175,266 170,274" fill="var(--accent)"/>
+
+  <rect x="10" y="276" width="320" height="102" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="10" y="276" width="4" height="102" fill="var(--muted)"/>
+  <text x="26" y="300" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--muted)">03 // IPC &amp; SYNC</text>
+  <text x="26" y="322" font-family="var(--mono)" font-size="11" fill="var(--ink)">hykl:// URL Scheme</text>
+  <text x="26" y="342" font-family="var(--mono)" font-size="10" fill="var(--muted)">Live watcher: ~/.config/hykl/theme</text>
+  <text x="26" y="360" font-family="var(--mono)" font-size="10" fill="var(--muted)">Zero background daemons</text>
 </svg>
