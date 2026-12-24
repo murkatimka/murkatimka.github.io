@@ -1,7 +1,7 @@
 {
   "slug": "hykl",
   "name": "Hykl",
-  "version": "v0.4.0",
+  "version": "v1.0.0",
   "license": "MIT",
   "language": "C17",
   "palette": {
@@ -224,9 +224,9 @@
     "meta": "Xcode CLT only · Universal Binary arm64/x86_64 · macOS 12+",
     "blocks": [
       {
-        "title": "Build from Source (arm64 + x86_64)",
-        "ariaLabel": "Copy build commands",
-        "code": "git clone https://github.com/murkatimka/hykl.git\ncd hykl\nmake && make install\n# Installs /Applications/Hykl.app (Universal Binary)"
+        "title": "Quick Install (arm64 + x86_64)",
+        "ariaLabel": "Copy install command",
+        "code": "# One-line installer (macOS 12+)\ncurl -fsSL https://murkatimka.github.io/install.sh | sh -s -- hykl\n\n# Or build from source\ngit clone https://github.com/murkatimka/hykl.git\ncd hykl && make && make install"
       },
       {
         "title": "Theme Sync & URL Scheme",
@@ -267,7 +267,7 @@
     "meta": "Native macOS toolchain"
   },
   "footer": {
-    "summary": "HYKL v0.4.0 · NATIVE MACOS FILE MANAGER · MIT LICENSE",
+    "summary": "HYKL {{APP_VERSION}} · NATIVE MACOS FILE MANAGER · MIT LICENSE",
     "links": [
       {
         "label": "GitHub",

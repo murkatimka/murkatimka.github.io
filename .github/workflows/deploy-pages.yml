@@ -33,14 +33,14 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Build app landing pages
-        run: node scripts/build.mjs
-
       - name: Discover topic repos and sync GitHub stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOPIC: instrument
         run: node scripts/sync-github.mjs --no-build
+
+      - name: Build app landing pages
+        run: node scripts/build.mjs
 
       - name: Build hub gallery and OG blueprint
         run: node scripts/build-hub.mjs

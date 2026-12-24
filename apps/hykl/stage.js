@@ -63,7 +63,7 @@
             { name: 'src/ui/HYPaneView.m', size: '9.2 KB', perm: '-rw-r--r--', preview: '// Objective-C ARC AppKit flat 1px hairline view\n- (void)drawRect:(NSRect)dirtyRect { /* 0 blur, 0 shadow */ }' },
             { name: 'src/ui/HYKeymap.m', size: '4.1 KB', perm: '-rw-r--r--', preview: '// Hardware keycode router (EN / RU / UA layout independent)\ncase kVK_ANSI_J: [self moveSelection:+1]; break;' },
             { name: 'Makefile', size: '1.4 KB', perm: '-rw-r--r--', preview: 'CFLAGS = -std=c17 -O3 -Wall -Wextra -arch arm64 -arch x86_64\nFRAMEWORKS = -framework AppKit -framework QuickLookUI' },
-            { name: 'hykl-0.4.0.tar.zst', size: '14.2 KB', perm: '-rw-r--r--', preview: 'Archive (bsdtar safe inspect):\n  Hykl.app/Contents/MacOS/Hykl (Universal Binary)\n  Hykl.app/Contents/Resources/AppIcon.icns' }
+            { name: 'hykl-1.0.0.tar.zst', size: '14.2 KB', perm: '-rw-r--r--', preview: 'Archive (bsdtar safe inspect):\n  Hykl.app/Contents/MacOS/Hykl (Universal Binary)\n  Hykl.app/Contents/Resources/AppIcon.icns' }
           ]
         },
         {
