@@ -1,0 +1,58 @@
+{
+  "suiteUrl": "https://example.github.io/",
+  "suiteName": "Native macOS instrument suite",
+  "apps": [
+    {
+      "id": "_starter",
+      "name": "Kestrel",
+      "status": "active",
+      "category": "monitor",
+      "order": 1,
+      "shortDesc": "Template fixture instrument · C17 + POSIX kqueue.",
+      "stack": "C17 · kqueue",
+      "version": "v0.1.0",
+      "palette": {
+        "accent": "#047857",
+        "accentInk": "#FFFFFF",
+        "accentTextGraphite": "#34D399",
+        "accentTextPaper": "#047857"
+      },
+      "repoUrl": "https://github.com/example/kestrel",
+      "liveUrl": "https://example.github.io/kestrel/",
+      "iconSvg": "<svg class=\"eco-icon\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"118\" y=\"130\" width=\"276\" height=\"52\" fill=\"#141413\"/><rect x=\"118\" y=\"202\" width=\"170\" height=\"180\" fill=\"none\" stroke=\"#141413\" stroke-width=\"10\"/><rect x=\"308\" y=\"202\" width=\"86\" height=\"180\" fill=\"{{ACCENT}}\"/></svg>"
+    },
+    {
+      "id": "plumb",
+      "name": "Plumb",
+      "status": "beta",
+      "category": "inspector",
+      "order": 2,
+      "shortDesc": "Socket telemetry reader · C17 CLI.",
+      "stack": "C17 · POSIX",
+      "version": "v0.4.0-beta",
+      "palette": {
+        "accent": "#D92D20",
+        "accentInk": "#FFFFFF",
+        "accentTextGraphite": "#F87171",
+        "accentTextPaper": "#D92D20"
+      },
+      "repoUrl": "https://github.com/example/plumb",
+      "liveUrl": "https://example.github.io/plumb/",
+      "iconSvg": "<svg class=\"eco-icon\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"130\" y=\"130\" width=\"252\" height=\"252\" fill=\"none\" stroke=\"#141413\" stroke-width=\"12\"/><rect x=\"214\" y=\"214\" width=\"84\" height=\"84\" fill=\"{{ACCENT}}\"/></svg>"
+    },
+    {
+      "id": "caliper",
+      "name": "Caliper",
+      "status": "wip",
+      "category": "profiler",
+      "order": 3,
+      "shortDesc": "Frame-time sampler · In development.",
+      "stack": "C17 · Metal",
+      "version": "WIP",
+      "palette": null,
+      "repoUrl": "https://github.com/example",
+      "liveUrl": null,
+      "iconSvg": "<svg class=\"eco-icon\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"none\" stroke=\"#A8A69D\" stroke-width=\"6\" stroke-dasharray=\"18 14\"/><rect x=\"132\" y=\"232\" width=\"248\" height=\"48\" fill=\"none\" stroke=\"#A8A69D\" stroke-width=\"6\"/></svg>"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+.starter-pane {
+  padding: 20px 16px;
+  background-color: var(--bg);
+  display: grid;
+  gap: 16px;
+}
+
+.starter-readout {
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface);
+  padding: 14px;
+}
+
+.starter-label {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.starter-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.starter-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.starter-bar {
+  height: 8px;
+  background-color: var(--wire-strong);
+}
+
+.starter-bar.is-active {
+  background-color: var(--accent);
+}
+
+@media (min-width: 520px) {
+  .starter-btns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

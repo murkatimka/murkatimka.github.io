@@ -1,0 +1,146 @@
+{
+  "slug": "bspm",
+  "name": "bspm",
+  "version": "v1.1.0",
+  "license": "MIT",
+  "language": "C17",
+  "palette": {
+    "accent": "#2563EB",
+    "accentInk": "#FFFFFF",
+    "accentTextGraphite": "#60A5FA",
+    "accentTextPaper": "#2563EB"
+  },
+  "meta": {
+    "title": "bspm",
+    "description": "Native macOS BSP tiling window manager in pure C17. Single-threaded CFRunLoop daemon, Unix socket IPC, Accessibility API, zero external dependencies.",
+    "ogTitle": "bspm — Binary Space Partitioning Tiling for macOS",
+    "ogDescription": "Single-threaded C17 daemon, bspc CLI, optional AppKit bar. BSP + Master/Stack layouts across 9 desktops. Zero external dependencies.",
+    "ogUrl": "https://murkatimka.github.io/bspm/"
+  },
+  "links": {
+    "github": "https://github.com/murkatimka/bspm",
+    "releases": "https://github.com/murkatimka/bspm/releases",
+    "issues": "https://github.com/murkatimka/bspm/issues",
+    "skhdrc": "https://github.com/murkatimka/bspm/blob/main/examples/skhdrc.example",
+    "examples": "https://github.com/murkatimka/bspm/tree/main/examples"
+  },
+  "brand": {
+    "backLabel": "bspm — back to simulator",
+    "iconSvg": "<svg class=\"brand-icon\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"114\" y=\"126\" width=\"134\" height=\"260\" fill=\"#141413\"/><rect x=\"269\" y=\"131\" width=\"124\" height=\"114\" fill=\"none\" stroke=\"#141413\" stroke-width=\"10\"/><rect x=\"269\" y=\"269\" width=\"50\" height=\"112\" fill=\"none\" stroke=\"#A8A69D\" stroke-width=\"10\"/><rect x=\"336\" y=\"264\" width=\"62\" height=\"122\" fill=\"{{ACCENT}}\"/><line x1=\"250\" y1=\"256\" x2=\"262\" y2=\"256\" stroke=\"#141413\" stroke-width=\"2\" opacity=\"0.45\"/><line x1=\"256\" y1=\"250\" x2=\"256\" y2=\"262\" stroke=\"#141413\" stroke-width=\"2\" opacity=\"0.45\"/></svg>",
+    "faviconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"114\" y=\"126\" width=\"134\" height=\"260\" fill=\"#141413\"/><rect x=\"269\" y=\"131\" width=\"124\" height=\"114\" fill=\"none\" stroke=\"#141413\" stroke-width=\"10\"/><rect x=\"269\" y=\"269\" width=\"50\" height=\"112\" fill=\"none\" stroke=\"#A8A69D\" stroke-width=\"10\"/><rect x=\"336\" y=\"264\" width=\"62\" height=\"122\" fill=\"{{ACCENT}}\"/></svg>"
+  },
+  "nav": [
+    { "label": "Playground", "href": "#playground" },
+    { "label": "Architecture", "href": "#architecture" },
+    { "label": "Install", "href": "#install" }
+  ],
+  "hero": {
+    "kickerAccent": "BSP",
+    "kickerRest": " + Master/Stack · 9 desktops · Unix socket IPC",
+    "title": "Binary space partitioning for macOS.",
+    "subtitle": [
+      { "text": "Single-threaded C17 tiling window manager. BSP and Master/Stack layouts across 9 virtual desktops, driven by " },
+      { "code": "bspc" },
+      { "text": " over a Unix domain socket. No SIP disable, no private frameworks." }
+    ],
+    "actions": [
+      { "label": "Build from source", "href": "#install", "primary": true },
+      { "label": "Release v1.1.0", "linkKey": "releases", "primary": false }
+    ]
+  },
+  "telemetryAria": "Verified bspm facts",
+  "telemetry": [
+    { "value": "9", "label": "Virtual desktops (1–9)" },
+    { "value": "2", "label": "Layouts · BSP + Master/Stack" },
+    { "value": "0", "label": "External dependencies" },
+    { "value": "No SIP", "label": "Standard Accessibility API" }
+  ],
+  "architecture": {
+    "meta": "Event-driven C17 pipeline · CFRunLoopRun",
+    "principles": [
+      {
+        "title": "Deterministic Geometry",
+        "body": [
+          { "text": "Every tiled window is a leaf in a per-desktop binary tree. Splits, rotations, flips, edge resizes, balance, and Master/Stack ratios apply through " },
+          { "code": "bspc" },
+          { "text": " with predictable geometry." }
+        ]
+      },
+      {
+        "title": "Zero System Intrusion",
+        "body": [
+          { "text": "Links only against public " },
+          { "code": "ApplicationServices" },
+          { "text": ", " },
+          { "code": "CoreFoundation" },
+          { "text": ", and " },
+          { "code": "CoreGraphics" },
+          { "text": " frameworks. No SIP disable, no private APIs, no built-in keyboard capture. Accessibility permission is required for " },
+          { "code": "bspm" },
+          { "text": "." }
+        ]
+      },
+      {
+        "title": "Three Binaries · One Socket",
+        "body": [
+          { "code": "bspm" },
+          { "text": " daemon, " },
+          { "code": "bspc" },
+          { "text": " CLI, and optional AppKit " },
+          { "code": "bspm-bar" },
+          { "text": ". Startup script lives at " },
+          { "code": "~/.config/bspm/bspmrc" },
+          { "text": "; socket and atomic state live under " },
+          { "code": "~/Library/Application Support/bspm/" },
+          { "text": " (0700 dir, 0600 files). Override the socket with " },
+          { "code": "BSPM_SOCKET" },
+          { "text": "." }
+        ]
+      }
+    ]
+  },
+  "install": {
+    "meta": "macOS + Xcode CLT · host-native clang · MIT",
+    "blocks": [
+      {
+        "title": "Build from Source",
+        "ariaLabel": "Copy build commands",
+        "code": "git clone https://github.com/murkatimka/bspm\ncd bspm\nmake && make test\nsudo ln -sfn \"$PWD/bspc\" /usr/local/bin/bspc"
+      },
+      {
+        "title": "~/.config/bspm/bspmrc",
+        "ariaLabel": "Copy startup script",
+        "code": "#!/bin/sh\nbspc config layout bsp\nbspc config window_gap 8\nbspc config top_padding 0\nbspc config split_ratio 0.5\nbspc config park_corner bottom-right\nbspc rule -a \"System Settings\" state=floating"
+      },
+      {
+        "title": "~/.skhdrc",
+        "ariaLabel": "Copy sample skhd bindings",
+        "code": "# excerpt from examples/skhdrc.example\nalt - h : bspc node -f west\nalt - j : bspc node -f south\nalt - k : bspc node -f north\nalt - l : bspc node -f east\nalt + shift - h : bspc node -s west\nalt - r : bspc node -R 90\nalt - b : bspc config layout bsp\nalt - 1 : bspc desktop -f 1"
+      }
+    ],
+    "note": [
+      { "text": "Requires macOS with Xcode Command Line Tools (" },
+      { "code": "clang" },
+      { "text": ", " },
+      { "code": "make" },
+      { "text": ") and Accessibility permission for " },
+      { "code": "bspm" },
+      { "text": " in System Settings → Privacy & Security → Accessibility. Full " },
+      { "label": "skhdrc.example", "linkKey": "skhdrc" },
+      { "text": " and launchd templates live in " },
+      { "label": "examples/", "linkKey": "examples" },
+      { "text": "." }
+    ]
+  },
+  "ecosystem": {
+    "meta": "Native macOS toolchain"
+  },
+  "footer": {
+    "summary": "BSPM v1.1.0 · NATIVE MACOS WINDOW MANAGER · MIT LICENSE",
+    "links": [
+      { "label": "GitHub", "linkKey": "github" },
+      { "label": "Releases", "linkKey": "releases" },
+      { "label": "Issues", "linkKey": "issues" }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+<div class="stage-frame mono" id="bspStage" data-hotkeys="viewport">
+  <div class="menubar">
+    <div class="ws-tabs" role="tablist" aria-label="Workspaces">
+      <button type="button" class="ws-btn active" role="tab" aria-selected="true" aria-controls="bspCanvas" aria-label="Workspace 1" data-ws="0">1</button>
+      <button type="button" class="ws-btn" role="tab" aria-selected="false" aria-controls="bspCanvas" aria-label="Workspace 2" data-ws="1">2</button>
+      <button type="button" class="ws-btn" role="tab" aria-selected="false" aria-controls="bspCanvas" aria-label="Workspace 3" data-ws="2">3</button>
+    </div>
+    <div class="menubar-right">
+      <span id="stageTelemetry" class="menubar-status" role="status" aria-live="polite" aria-atomic="true">3 tiles · WS 1</span>
+      <span class="mini-icon-wrap" title="Live menu bar icon">
+        <svg id="liveMiniIcon" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Live workspace layout"></svg>
+      </span>
+    </div>
+  </div>
+  <div class="stage-body">
+    <div class="bsp-canvas-wrap">
+      <div class="bsp-canvas" id="bspCanvas" role="group" aria-label="Interactive BSP workspace. Drag dividers to resize; click tiles to focus; drag a tile to test snap-back."></div>
+    </div>
+    <aside class="tree-panel" aria-label="Live binary tree inspector">
+      <div class="tree-head">
+        <span>BSP Tree</span>
+        <span>Leaf focuses · Split rotates</span>
+      </div>
+      <div class="tree-svg-box">
+        <svg id="treeSvg" viewBox="0 0 300 220" role="group" aria-label="Live binary space partitioning tree"></svg>
+      </div>
+    </aside>
+  </div>
+  <div class="control-strip">
+    <div class="control-btns">
+      <button type="button" class="ctrl-btn" data-cmd="new" aria-label="Split focused window (N)"><kbd>N</kbd> Split</button>
+      <button type="button" class="ctrl-btn" data-cmd="rotate" aria-label="Rotate parent split 90 degrees (R)"><kbd>R</kbd> Rotate</button>
+      <button type="button" class="ctrl-btn" data-cmd="flip" aria-label="Flip split orientation (S)"><kbd>S</kbd> Flip</button>
+      <button type="button" class="ctrl-btn" data-cmd="balance" aria-label="Balance split ratios (B)"><kbd>B</kbd> Balance</button>
+      <button type="button" class="ctrl-btn" data-cmd="close" aria-label="Close focused window (X)"><kbd>X</kbd> Close</button>
+    </div>
+    <div class="focus-hint">H J K L focus · 1–3 workspace · Drag dividers to resize · Drag a tile for menu-bar snap-back</div>
+  </div>
+</div>

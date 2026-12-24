@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}" />
+<meta name="theme-color" content="#111214" />
+<meta property="og:title" content="{{OG_TITLE}}" />
+<meta property="og:description" content="{{OG_DESCRIPTION}}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{{OG_URL}}" />
+<meta property="og:image" content="{{OG_IMAGE}}" />
+<link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
+<style id="core-css">
+/* SLOT:CORE_CSS */
+</style>
+<style id="hub-css">
+.hub-section-head {
+  align-items: center;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.filter-count {
+  font-size: 9px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-card[hidden],
+.hub-inspector-dock[hidden],
+.hub-empty[hidden],
+.hub-star-pill[hidden],
+.hub-gh-note[hidden],
+.hub-pin-tag[hidden] {
+  display: none !important;
+}
+
+.hub-empty {
+  padding: 28px 16px;
+  background-color: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* SLOT:HUB_CARD_ACCENTS */
+
+/* =========================================================================
+   STAGE: SELF-BALANCING MATRIX + DOCKABLE INSPECTOR BAY
+   ========================================================================= */
+.hub-stage {
+  padding: 16px;
+  background-color: var(--bg);
+}
+
+#hubGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+  padding: 0;
+  background-color: transparent;
+}
+
+#hubGrid .hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-color: color-mix(in srgb, var(--card-accent) 42%, var(--line));
+  background-color: var(--surface);
+  outline: none;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="paper"] #hubGrid .hub-card {
+  border-color: color-mix(in srgb, var(--card-accent) 34%, var(--line));
+}
+
+#hubGrid .hub-card.is-wip {
+  border-style: dashed;
+  border-color: var(--line-strong);
+}
+
+.hub-card-rail {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  background-color: var(--card-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-card.is-wip .hub-card-rail {
+  background-color: var(--muted);
+}
+
+#hubGrid .hub-card.is-selected,
+#hubGrid .hub-card:focus-visible {
+  border-color: var(--card-accent);
+  background-color: color-mix(in srgb, var(--card-accent) 4%, var(--surface));
+}
+
+#hubGrid .hub-card.is-wip.is-selected,
+#hubGrid .hub-card.is-wip:focus-visible {
+  border-color: color-mix(in srgb, var(--ink) 48%, var(--line));
+  background-color: var(--surface-alt);
+}
+
+#hubGrid .hub-card.is-selected .hub-card-rail,
+#hubGrid .hub-card:focus-visible .hub-card-rail {
+  transform: scaleX(1);
+}
+
+#hubGrid .hub-card.is-selected .hub-index,
+#hubGrid .hub-card.is-selected .hub-star-pill,
+#hubGrid .hub-card.is-selected .hub-open-link,
+#hubGrid .hub-card:focus-visible .hub-index,
+#hubGrid .hub-card:focus-visible .hub-open-link {
+  color: var(--card-accent-text);
+}
+
+#hubGrid .hub-card:focus-visible {
+  outline: 2px solid var(--card-accent);
+  outline-offset: 2px;
+}
+
+.hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hub-index {
+  transition: color 180ms ease;
+}
+
+.hub-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hub-star-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.hub-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hub-card-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.hub-card-titles {
+  min-width: 0;
+  flex: 1;
+}
+
+.hub-card-stack {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-card-body-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-bottom: 14px;
+}
+
+.hub-card-desc {
+  margin-bottom: 0;
+}
+
+.hub-card-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hub-foot-ver {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hub-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.hub-toggle-hint {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hub-toggle-hint::before {
+  content: "+ INFO";
+}
+
+.hub-card.is-expanded .hub-toggle-hint::before {
+  content: "− LESS";
+  color: var(--card-accent-text);
+}
+
+.hub-open-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 2px 6px 10px;
+  margin: -6px -2px -6px 0;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.hub-open-link:hover,
+.hub-open-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
+}
+
+.hub-open-muted {
+  color: var(--muted);
+}
+
+/* Mobile inline drawer (< 640px) */
+.hub-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    visibility 0s linear 240ms;
+}
+
+.hub-card.is-expanded .hub-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease 25ms,
+    visibility 0s linear 0s;
+}
+
+.hub-drawer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.hub-drawer-clip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--card-accent) 28%, var(--line));
+}
+
+.hub-card.is-wip .hub-drawer-clip {
+  border-top-style: dashed;
+  border-top-color: var(--line-strong);
+}
+
+.hub-card.is-instant-close .hub-drawer {
+  transition: none !important;
+}
+
+/* Shared telemetry primitives */
+.hub-telemetry-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hub-sync-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.hub-sync-dot {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--muted);
+  background-color: transparent;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.hub-sync-dot.is-live,
+.hub-sync-dot.is-snapshot {
+  border-color: var(--card-accent, var(--bay-accent));
+  background-color: var(--card-accent, var(--bay-accent));
+}
+
+.hub-sync-dot.is-cached {
+  border-color: var(--ink);
+  background-color: var(--ink);
+}
+
+.hub-sync-dot.is-loading {
+  border-color: var(--card-accent, var(--bay-accent));
+  background-color: var(--card-accent, var(--bay-accent));
+  animation: hubPulse 900ms ease-in-out infinite;
+}
+
+@keyframes hubPulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+.hub-repo-tag {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--line);
+  border: 1px solid var(--line);
+}
+
+.hub-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  background-color: var(--bg);
+  min-width: 0;
+}
+
+.hub-stat-k {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.hub-stat-v {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-gh-note {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.hub-drawer-actions,
+.hub-bay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hub-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 7px 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.hub-act-btn:hover,
+.hub-act-btn:focus-visible {
+  border-color: var(--card-accent, var(--bay-accent));
+  color: var(--card-accent-text, var(--bay-accent-text));
+  outline: none;
+}
+
+.hub-act-btn.hub-act-primary {
+  background-color: var(--card-accent, var(--bay-accent));
+  border-color: var(--card-accent, var(--bay-accent));
+  color: var(--card-accent-ink, var(--bay-accent-ink, #FFFFFF));
+}
+
+.hub-act-btn.hub-act-primary:hover,
+.hub-act-btn.hub-act-primary:focus-visible {
+  color: var(--card-accent-ink, var(--bay-accent-ink, #FFFFFF));
+  opacity: 0.9;
+}
+
+/* =========================================================================
+   TABLET & DESKTOP INSPECTOR BAY (>= 640px)
+   ========================================================================= */
+.hub-inspector-dock {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  #hubGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .hub-drawer,
+  .hub-toggle-hint {
+    display: none !important;
+  }
+
+  .hub-card-body-wrap {
+    margin-bottom: 16px;
+  }
+
+  .hub-act-btn {
+    min-height: 32px;
+    padding: 6px 11px;
+  }
+
+  .hub-inspector-dock {
+    display: block;
+    margin-top: 12px;
+  }
+
+  .hub-inspector {
+    position: relative;
+    padding: 16px 20px;
+    background-color: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--bay-accent) 52%, var(--line));
+    transition: border-color 200ms ease;
+    --card-accent: var(--bay-accent);
+    --card-accent-ink: var(--bay-accent-ink);
+    --card-accent-text: var(--bay-accent-text);
+  }
+
+  .hub-inspector.is-wip {
+    border-style: dashed;
+    border-color: var(--line-strong);
+  }
+
+  .hub-rail-track {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    height: 2px;
+    background-color: var(--line);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hub-rail-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: var(--rail-w, 0px);
+    background-color: var(--bay-accent);
+    transform: translateX(var(--rail-x, 0px));
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease;
+  }
+
+  .hub-inspector.is-wip .hub-rail-thumb {
+    background-color: var(--muted);
+  }
+
+  .hub-bay-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 20px;
+    align-items: start;
+    min-height: 142px;
+  }
+
+  .hub-bay-id {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .hub-bay-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .hub-bay-icon svg {
+    width: 48px;
+    height: 48px;
+    display: block;
+  }
+
+  .hub-bay-titles {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .hub-bay-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .hub-bay-idx {
+    color: var(--bay-accent-text);
+    font-weight: 600;
+  }
+
+  .hub-pin-tag {
+    padding: 1px 5px;
+    border: 1px solid var(--bay-accent);
+    color: var(--bay-accent-text);
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  .hub-bay-name {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .hub-bay-stack {
+    margin-top: 3px;
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hub-bay-mid {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .hub-bay-desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hub-bay-repo {
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hub-bay-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .hub-bay-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Sticky bottom dock when catalog has 2+ rows and viewport is tall enough */
+@media (min-width: 640px) and (min-height: 620px) {
+  .hub-inspector-dock.is-docked {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    margin: 12px -16px -16px;
+    padding: 10px 16px 14px;
+    background-color: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Tablet 2-column horizontal card for odd last row or single card */
+@media (min-width: 640px) and (max-width: 759px) {
+  #hubGrid .hub-card.is-span-2-tablet {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 20px;
+    align-items: center;
+  }
+  #hubGrid .hub-card.is-span-2-tablet .hub-card-top {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+  }
+  #hubGrid .hub-card.is-span-2-tablet .hub-card-body-wrap {
+    margin-bottom: 0;
+  }
+  #hubGrid .hub-card.is-span-2-tablet .hub-card-head {
+    margin-bottom: 6px;
+  }
+  #hubGrid .hub-card.is-span-2-tablet .hub-card-foot {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+}
+
+/* Desktop 6-column mathematical grid: zero orphans for ANY project count */
+@media (min-width: 760px) {
+  #hubGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #hubGrid .hub-card {
+    grid-column: span 2;
+  }
+  #hubGrid .hub-card[data-span="3"] {
+    grid-column: span 3;
+  }
+  #hubGrid .hub-card[data-span="6"] {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 28px;
+    align-items: center;
+  }
+  #hubGrid .hub-card[data-span="6"] .hub-card-top {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+  }
+  #hubGrid .hub-card[data-span="6"] .hub-card-body-wrap {
+    margin-bottom: 0;
+  }
+  #hubGrid .hub-card[data-span="6"] .hub-card-head {
+    margin-bottom: 6px;
+  }
+  #hubGrid .hub-card[data-span="6"] .hub-card-foot {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 860px) {
+  .hub-stage {
+    padding: 24px;
+  }
+  #hubGrid {
+    gap: 16px;
+  }
+  #hubGrid .hub-card {
+    padding: 20px;
+  }
+  .hub-inspector-dock {
+    margin-top: 16px;
+  }
+  .hub-inspector {
+    padding: 18px 24px;
+  }
+}
+
+@media (min-width: 860px) and (min-height: 620px) {
+  .hub-inspector-dock.is-docked {
+    margin: 16px -24px -24px;
+    padding: 12px 24px 18px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hub-bay-body {
+    grid-template-columns: minmax(210px, 0.9fr) minmax(220px, 1.15fr) minmax(320px, 1.25fr);
+    gap: 14px 24px;
+    align-items: center;
+    min-height: 104px;
+  }
+  .hub-bay-mid {
+    grid-column: auto;
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+  .hub-bay-right {
+    gap: 9px;
+    align-items: stretch;
+  }
+  .hub-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hub-stat {
+    padding: 6px 8px;
+  }
+  .hub-bay-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+  #hubGrid .hub-card:hover {
+    border-color: var(--card-accent);
+    background-color: color-mix(in srgb, var(--card-accent) 4%, var(--surface));
+  }
+  #hubGrid .hub-card.is-wip:hover {
+    border-color: color-mix(in srgb, var(--ink) 48%, var(--line));
+    background-color: var(--surface-alt);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hubGrid .hub-card,
+  .hub-card-rail,
+  .hub-drawer,
+  .hub-inspector,
+  .hub-rail-thumb,
+  .hub-sync-dot.is-loading {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link mono">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a href="#catalog" class="brand" aria-label="Native macOS Instruments — catalog">
+      <svg class="brand-icon" viewBox="0 0 512 512" aria-hidden="true">
+        <rect x="50" y="50" width="412" height="412" rx="92" fill="#F2F1EC" stroke="#D2D0C6" stroke-width="1.5"/>
+        <rect x="114" y="126" width="84" height="260" fill="#141413"/>
+        <rect x="214" y="126" width="84" height="260" fill="none" stroke="#141413" stroke-width="10"/>
+        <rect x="314" y="126" width="84" height="260" fill="none" stroke="#A8A69D" stroke-width="10" stroke-dasharray="18 14"/>
+      </svg>
+      <span class="brand-wordmark mono">Instruments</span>
+      <span class="brand-tag mono">macOS · C17</span>
+    </a>
+    <nav class="masthead-nav mono" aria-label="Primary">
+      <a href="#catalog">Catalog</a>
+      <a href="#standards">Standards</a>
+    </nav>
+    <div class="masthead-right mono">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" class="theme-opt active" data-set-theme="graphite" aria-pressed="true" aria-label="Graphite dark theme">Graphite</button>
+        <button type="button" class="theme-opt" data-set-theme="paper" aria-pressed="false" aria-label="Paper light theme">Paper</button>
+      </div>
+      <a class="gh-link" href="{{GITHUB_PROFILE_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="shell shell-bordered" tabindex="-1">
+  <section class="hero">
+    <div class="hero-head">
+      <p class="hero-kicker mono"><span>NATIVE MACOS SUITE</span> · C17 · ZERO DEPENDENCIES</p>
+      <h1 class="hero-title">Native instruments for macOS.</h1>
+      <p class="hero-sub">Small, deterministic desktop utilities built directly on public Apple frameworks. No Electron, no SIP disable, no telemetry, no visual noise.</p>
+    </div>
+  </section>
+
+  <section class="telemetry-grid mono" aria-label="Suite overview">
+    <!-- SLOT:HUB_TELEMETRY -->
+  </section>
+
+  <section id="catalog" class="section" aria-labelledby="sec-catalog-title">
+    <div class="section-head hub-section-head mono">
+      <h2 id="sec-catalog-title" class="section-kicker"><span>01</span> / INSTRUMENTS</h2>
+      <div class="filter-tabs" role="group" aria-label="Filter instruments by status">
+        <!-- SLOT:HUB_FILTER_TABS -->
+      </div>
+    </div>
+
+    <div class="hub-stage" id="hubStage">
+      <div class="hub-grid" id="hubGrid" data-count="3">
+        <!-- SLOT:HUB_CARDS -->
+      </div>
+
+      <div class="hub-inspector-dock" id="hubInspectorDock">
+        <aside class="hub-inspector" id="hubInspector" aria-label="Selected instrument telemetry">
+          <div class="hub-rail-track" aria-hidden="true">
+            <span class="hub-rail-thumb" id="hubRailThumb"></span>
+          </div>
+          <div class="hub-bay-body" id="hubBayBody">
+            <div class="hub-bay-id">
+              <div class="hub-bay-icon" id="bayIcon" aria-hidden="true"></div>
+              <div class="hub-bay-titles">
+                <div class="hub-bay-eyebrow mono">
+                  <span class="hub-bay-idx" id="bayIdx">01</span>
+                  <span class="hub-sync-tag"><span class="hub-sync-dot" id="bayDot"></span><span id="baySyncLabel">STATIC</span></span>
+                  <span class="hub-pin-tag" id="bayPinTag" hidden>PINNED</span>
+                </div>
+                <h3 class="hub-bay-name" id="bayName"></h3>
+                <div class="hub-bay-stack mono" id="bayStack"></div>
+              </div>
+            </div>
+
+            <div class="hub-bay-mid">
+              <p class="hub-bay-desc" id="bayDesc"></p>
+              <div class="hub-bay-repo mono" id="bayRepo"></div>
+            </div>
+
+            <div class="hub-bay-right">
+              <div class="hub-stats-grid">
+                <div class="hub-stat"><span class="hub-stat-k">STARS</span><span class="hub-stat-v" id="bayStars">—</span></div>
+                <div class="hub-stat"><span class="hub-stat-k">LATEST</span><span class="hub-stat-v" id="bayLatest">—</span></div>
+                <div class="hub-stat"><span class="hub-stat-k">UPDATED</span><span class="hub-stat-v" id="bayUpdated">—</span></div>
+                <div class="hub-stat"><span class="hub-stat-k">ISSUES</span><span class="hub-stat-v" id="bayIssues">—</span></div>
+              </div>
+              <div class="hub-bay-actions" id="bayActions"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="hub-empty mono" id="hubEmpty" hidden>No instruments match the selected filter.</div>
+  </section>
+
+  <section id="standards" class="section" aria-labelledby="sec-standards-title">
+    <div class="section-head mono">
+      <h2 id="sec-standards-title" class="section-kicker"><span>02</span> / SHARED STANDARDS</h2>
+      <div class="section-meta">Common engineering contract</div>
+    </div>
+    <div class="principles-grid">
+      <article class="principle-card">
+        <h3 class="principle-title">Public Frameworks Only</h3>
+        <p class="principle-body">Every tool links strictly against standard macOS system frameworks (<code>AppKit</code>, <code>CoreFoundation</code>, <code>ApplicationServices</code>, POSIX). No SIP disable or private hooks.</p>
+      </article>
+      <article class="principle-card">
+        <h3 class="principle-title">Single-Purpose Binaries</h3>
+        <p class="principle-body">Pure <code>C17</code> cores compiled with host-native <code>clang</code> and zero third-party runtime dependencies. Predictable memory footprint and instant cold start.</p>
+      </article>
+      <article class="principle-card">
+        <h3 class="principle-title">Keyboard-Driven Discipline</h3>
+        <p class="principle-body">Shared visual language, plain-text configuration, and composable Unix primitives across tiling, file management, and command dispatch.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="shell site-footer mono">
+  <div>INSTRUMENT SUITE · NATIVE MACOS TOOLCHAIN · MIT LICENSE</div>
+  <div>
+    <a href="{{GITHUB_PROFILE_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+    <a href="./og-hub.svg" target="_blank" rel="noopener noreferrer">OG Blueprint</a>
+  </div>
+</footer>
+
+<!-- SLOT:GITHUB_STATS_SEED -->
+<script>
+/* SLOT:CORE_JS */
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var CACHE_PREFIX = 'instruments_gh_v2:';
+  var CACHE_TTL_MS = 60 * 60 * 1000;
+  var SNAPSHOT_TTL_MS = 6 * 60 * 60 * 1000;
+  var MAX_CONCURRENT = 3;
+  var API_BASE = 'https://api.github.com/repos/';
+
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var desktopMq = window.matchMedia ? window.matchMedia('(min-width: 640px)') : null;
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var grid = document.getElementById('hubGrid');
+  var dock = document.getElementById('hubInspectorDock');
+  var inspector = document.getElementById('hubInspector');
+  var bayBody = document.getElementById('hubBayBody');
+  var railThumb = document.getElementById('hubRailThumb');
+  var emptyEl = document.getElementById('hubEmpty');
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+  var cards = Array.from(document.querySelectorAll('#hubGrid .hub-card'));
+
+  var bayIcon = document.getElementById('bayIcon');
+  var bayIdx = document.getElementById('bayIdx');
+  var bayDot = document.getElementById('bayDot');
+  var baySyncLabel = document.getElementById('baySyncLabel');
+  var bayPinTag = document.getElementById('bayPinTag');
+  var bayName = document.getElementById('bayName');
+  var bayStack = document.getElementById('bayStack');
+  var bayDesc = document.getElementById('bayDesc');
+  var bayRepo = document.getElementById('bayRepo');
+  var bayStars = document.getElementById('bayStars');
+  var bayLatest = document.getElementById('bayLatest');
+  var bayUpdated = document.getElementById('bayUpdated');
+  var bayIssues = document.getElementById('bayIssues');
+  var bayActions = document.getElementById('bayActions');
+
+  var seed = (window.__GITHUB_STATS__ && typeof window.__GITHUB_STATS__ === 'object') ? window.__GITHUB_STATS__ : null;
+  var seedRepos = (seed && seed.repos && typeof seed.repos === 'object') ? seed.repos : null;
+  var seedFresh = false;
+  if (seed && seed.generatedAt) {
+    var seedTs = new Date(seed.generatedAt).getTime();
+    if (isFinite(seedTs) && (Date.now() - seedTs) < SNAPSHOT_TTL_MS) seedFresh = true;
+  }
+
+  var repoState = Object.create(null);
+  var activeCard = null;
+  var pinnedCard = null;
+  var expandedMobileCard = null;
+  var hoverTimer = null;
+  var bayAnim = null;
+  var rateLimited = false;
+
+  function isDesktopMode() {
+    return desktopMq ? desktopMq.matches : window.innerWidth >= 640;
+  }
+
+  function storageGet(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function storageSet(key, val) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {}
+  }
+
+  function formatStars(n) {
+    if (typeof n !== 'number' || !isFinite(n)) return '—';
+    if (n >= 1000) {
+      return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k';
+    }
+    return String(n);
+  }
+
+  function formatRelativeDate(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    var diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (diffSec < 0) return 'now';
+    if (diffSec < 3600) return Math.max(1, Math.floor(diffSec / 60)) + 'm ago';
+    if (diffSec < 86400) return Math.floor(diffSec / 3600) + 'h ago';
+    var days = Math.floor(diffSec / 86400);
+    if (days === 1) return '1d ago';
+    if (days < 30) return days + 'd ago';
+    var months = Math.floor(days / 30);
+    if (months < 11) return months + 'mo ago';
+    var monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return monthsShort[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
+  function safeUrl(url) {
+    if (!url) return '';
+    var s = String(url).trim();
+    if (s.indexOf('./') === 0 && s.indexOf('..') === -1 && !/[\s\u0000-\u001F]/.test(s)) return s;
+    try {
+      var u = new URL(s);
+      if (u.protocol === 'https:' && !u.username && !u.password) return u.href;
+    } catch (e) {}
+    return '';
+  }
+
+  function makeActionBtn(label, href, isExternal, isPrimary) {
+    var a = document.createElement('a');
+    a.className = 'hub-act-btn' + (isPrimary ? ' hub-act-primary' : '');
+    a.textContent = label;
+    a.setAttribute('href', href);
+    if (isExternal) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+    }
+    return a;
+  }
+
+  function visibleCards() {
+    return cards.filter(function (c) { return !c.hidden; });
+  }
+
+  function updateRail() {
+    if (!isDesktopMode() || !activeCard || activeCard.hidden || dock.hidden) return;
+    var inspRect = inspector.getBoundingClientRect();
+    var cardRect = activeCard.getBoundingClientRect();
+    if (inspRect.width <= 0 || cardRect.width <= 0) return;
+    var offsetX = Math.max(0, cardRect.left - inspRect.left + 1);
+    var widthPx = Math.max(24, Math.min(inspRect.width, cardRect.width));
+    railThumb.style.setProperty('--rail-x', offsetX.toFixed(1) + 'px');
+    railThumb.style.setProperty('--rail-w', widthPx.toFixed(1) + 'px');
+  }
+
+  function updateGridMeta() {
+    var vis = visibleCards();
+    var n = vis.length;
+    grid.setAttribute('data-count', String(n));
+
+    vis.forEach(function (c, i) {
+      c.removeAttribute('data-span');
+      c.classList.remove('is-span-2-tablet');
+
+      if (n === 1 || (n > 1 && n % 2 === 1 && i === n - 1)) {
+        c.classList.add('is-span-2-tablet');
+      }
+
+      if (n === 1) {
+        c.setAttribute('data-span', '6');
+      } else if (n === 2 || n === 4) {
+        c.setAttribute('data-span', '3');
+      } else if (n % 3 === 2 && i >= n - 2) {
+        c.setAttribute('data-span', '3');
+      } else if (n % 3 === 1 && n > 4 && i === n - 1) {
+        c.setAttribute('data-span', '6');
+      }
+    });
+
+    if (emptyEl) emptyEl.hidden = n > 0;
+    dock.hidden = n === 0;
+    dock.classList.toggle('is-docked', n >= 4);
+  }
+
+  function setDotClass(el, mode) {
+    if (!el) return;
+    el.className = 'hub-sync-dot' + (mode ? ' is-' + mode : '');
+  }
+
+  function applyCardTelemetry(card) {
+    var slug = card.getAttribute('data-repo-slug');
+    var st = slug ? repoState[slug] : null;
+    if (!st) return;
+
+    var data = st.data || {};
+    var mode = st.mode || '';
+    var label = st.label || 'STATIC';
+
+    var starPill = card.querySelector('[data-gh-star-pill]');
+    var starMini = card.querySelector('[data-gh-stars-mini]');
+    var starsEl = card.querySelector('[data-gh-stars]');
+    var relEl = card.querySelector('[data-gh-release]');
+    var updEl = card.querySelector('[data-gh-updated]');
+    var issEl = card.querySelector('[data-gh-issues]');
+    var descEl = card.querySelector('[data-gh-desc]');
+    var verFoot = card.querySelector('[data-gh-ver-foot]');
+    var relLink = card.querySelector('[data-gh-release-link]');
+    var dotEl = card.querySelector('[data-gh-dot]');
+    var lblEl = card.querySelector('[data-gh-sync-label]');
+
+    setDotClass(dotEl, mode);
+    if (lblEl) lblEl.textContent = label;
+
+    if (typeof data.stars === 'number') {
+      var sText = formatStars(data.stars);
+      if (starsEl) starsEl.textContent = sText;
+      if (starMini) starMini.textContent = sText;
+      if (starPill) starPill.hidden = false;
+    }
+    if (data.releaseTag) {
+      if (relEl) relEl.textContent = data.releaseTag;
+      if (verFoot) verFoot.textContent = data.releaseTag;
+    }
+    if (relLink && data.releaseUrl && safeUrl(data.releaseUrl)) {
+      relLink.setAttribute('href', data.releaseUrl);
+    }
+    if (data.pushedAt && updEl) {
+      updEl.textContent = formatRelativeDate(data.pushedAt);
+      updEl.setAttribute('title', data.pushedAt.slice(0, 10));
+    }
+    if (typeof data.openIssues === 'number' && issEl) {
+      issEl.textContent = String(data.openIssues);
+    }
+    if (descEl && data.description) {
+      var baseText = (card.getAttribute('data-base-desc') || '').trim().toLowerCase();
+      var liveText = data.description.trim();
+      if (liveText && liveText.toLowerCase() !== baseText) {
+        descEl.textContent = liveText;
+        descEl.hidden = false;
+      }
+    }
+  }
+
+  function renderBay(card, animate) {
+    if (!card || card.hidden) return;
+    var id = card.getAttribute('data-card-id') || '';
+    var isWip = card.getAttribute('data-status') === 'wip';
+    var slug = card.getAttribute('data-repo-slug') || '';
+    var baseDesc = card.getAttribute('data-base-desc') || '';
+    var baseVer = card.getAttribute('data-version') || (isWip ? 'spec' : '—');
+    var pageHref = safeUrl(card.getAttribute('data-page-href') || '');
+    var pageExt = card.getAttribute('data-page-ext') === '1';
+    var repoHref = safeUrl(card.getAttribute('data-repo-url') || '');
+    var relHref = safeUrl(card.getAttribute('data-releases-url') || '');
+    var st = slug ? repoState[slug] : null;
+    var data = (st && st.data) ? st.data : {};
+
+    inspector.setAttribute('data-active-id', id);
+    inspector.classList.toggle('is-wip', isWip);
+
+    bayIcon.innerHTML = '';
+    var srcIcon = card.querySelector('.hub-card-icon');
+    if (srcIcon) bayIcon.appendChild(srcIcon.cloneNode(true));
+
+    bayIdx.textContent = card.getAttribute('data-idx') || '01';
+    bayName.textContent = card.getAttribute('data-name') || '';
+    bayStack.textContent = card.getAttribute('data-stack') || '';
+    bayPinTag.hidden = pinnedCard !== card;
+
+    if (slug) {
+      setDotClass(bayDot, st ? st.mode : '');
+      baySyncLabel.textContent = st ? st.label : 'STATIC';
+      bayRepo.textContent = slug;
+      bayStars.textContent = typeof data.stars === 'number' ? formatStars(data.stars) : '—';
+      bayLatest.textContent = data.releaseTag || baseVer;
+      bayUpdated.textContent = data.pushedAt ? formatRelativeDate(data.pushedAt) : '—';
+      if (data.pushedAt) bayUpdated.setAttribute('title', data.pushedAt.slice(0, 10));
+      else bayUpdated.removeAttribute('title');
+      bayIssues.textContent = typeof data.openIssues === 'number' ? String(data.openIssues) : '—';
+      bayDesc.textContent = (data.description && data.description.trim()) ? data.description.trim() : baseDesc;
+    } else {
+      setDotClass(bayDot, '');
+      baySyncLabel.textContent = 'ROADMAP';
+      bayRepo.textContent = 'no public repository yet';
+      bayStars.textContent = '—';
+      bayLatest.textContent = String(card.getAttribute('data-status') || 'WIP').toUpperCase();
+      bayUpdated.textContent = 'pending';
+      bayUpdated.removeAttribute('title');
+      bayIssues.textContent = '—';
+      bayDesc.textContent = baseDesc;
+    }
+
+    bayActions.innerHTML = '';
+    if (pageHref) {
+      bayActions.appendChild(makeActionBtn('Open page →', pageHref, pageExt, true));
+    }
+    if (slug && repoHref) {
+      bayActions.appendChild(makeActionBtn('GitHub ↗', repoHref, true, false));
+      var effectiveRel = (data.releaseUrl && safeUrl(data.releaseUrl)) ? data.releaseUrl : relHref;
+      if (effectiveRel) {
+        bayActions.appendChild(makeActionBtn('Releases ↗', effectiveRel, true, false));
+      }
+    } else if (repoHref) {
+      bayActions.appendChild(makeActionBtn('GitHub Profile ↗', repoHref, true, false));
+    }
+
+    if (animate && !reducedMotion && typeof bayBody.animate === 'function') {
+      if (bayAnim) bayAnim.cancel();
+      bayAnim = bayBody.animate(
+        [
+          { opacity: 0.45, transform: 'translateY(3px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ],
+        { duration: 190, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    }
+
+    updateRail();
+  }
+
+  function selectCard(card, animate) {
+    if (!card || card.hidden) return;
+    var changed = activeCard !== card;
+    cards.forEach(function (c) {
+      var on = c === card;
+      c.classList.toggle('is-selected', on);
+      if (isDesktopMode()) c.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    activeCard = card;
+    renderBay(card, Boolean(animate && changed));
+  }
+
+  function setMobileExpanded(card, open, instant) {
+    var drawer = card.querySelector('.hub-drawer');
+    if (instant) card.classList.add('is-instant-close');
+    card.classList.toggle('is-expanded', open);
+    card.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (drawer) drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (instant) {
+      void card.offsetHeight;
+      card.classList.remove('is-instant-close');
+    }
+  }
+
+  function toggleMobileCard(card) {
+    if (expandedMobileCard === card) {
+      setMobileExpanded(card, false, false);
+      expandedMobileCard = null;
+      return;
+    }
+    var beforeTop = card.getBoundingClientRect().top;
+    if (expandedMobileCard) {
+      var closingAbove = (expandedMobileCard.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+      setMobileExpanded(expandedMobileCard, false, closingAbove);
+      if (closingAbove) {
+        var delta = card.getBoundingClientRect().top - beforeTop;
+        if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+      }
+    }
+    expandedMobileCard = card;
+    setMobileExpanded(card, true, false);
+  }
+
+  function collapseMobile() {
+    if (expandedMobileCard) {
+      setMobileExpanded(expandedMobileCard, false, false);
+      expandedMobileCard = null;
+    }
+  }
+
+  function fetchWithTimeout(url, timeoutMs) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
+    return fetch(url, {
+      headers: { Accept: 'application/vnd.github+json' },
+      signal: ctrl ? ctrl.signal : undefined
+    }).finally(function () {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
+  function fetchOneCard(card) {
+    var slug = card.getAttribute('data-repo-slug');
+    if (!slug || rateLimited) return Promise.resolve();
+
+    var hasFallback = Boolean(repoState[slug] && repoState[slug].data);
+    if (!hasFallback) {
+      repoState[slug] = { mode: 'loading', label: 'SYNCING', data: null };
+      applyCardTelemetry(card);
+      if (activeCard === card) renderBay(card, false);
+    }
+
+    var repoReq = fetchWithTimeout(API_BASE + slug, 6500).then(function (res) {
+      if (res.status === 403 || res.status === 429) {
+        rateLimited = true;
+        throw new Error('RATE_LIMIT');
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+
+    var relReq = fetchWithTimeout(API_BASE + slug + '/releases/latest', 6500)
+      .then(function (res) {
+        if (res.status === 403 || res.status === 429) {
+          rateLimited = true;
+          return null;
+        }
+        if (res.status === 404) {
+          return fetchWithTimeout(API_BASE + slug + '/tags?per_page=1', 5000).then(function (tRes) {
+            if (!tRes.ok) return null;
+            return tRes.json().then(function (tags) {
+              return Array.isArray(tags) && tags[0] && tags[0].name
+                ? { tag_name: tags[0].name, html_url: '' }
+                : null;
+            });
+          });
+        }
+        if (!res.ok) return null;
+        return res.json();
+      })
+      .catch(function () { return null; });
+
+    return Promise.all([repoReq, relReq])
+      .then(function (pair) {
+        var repo = pair[0];
+        var rel = pair[1];
+        var payload = {
+          stars: typeof repo.stargazers_count === 'number' ? repo.stargazers_count : null,
+          openIssues: typeof repo.open_issues_count === 'number' ? repo.open_issues_count : null,
+          pushedAt: repo.pushed_at || '',
+          description: repo.description || '',
+          releaseTag: rel && rel.tag_name ? rel.tag_name : '',
+          releaseUrl: rel && rel.html_url ? rel.html_url : ''
+        };
+        storageSet(CACHE_PREFIX + slug, { ts: Date.now(), data: payload });
+        repoState[slug] = { mode: 'live', label: 'LIVE GITHUB', data: payload };
+        applyCardTelemetry(card);
+        if (activeCard === card) renderBay(card, false);
+      })
+      .catch(function () {
+        if (repoState[slug] && repoState[slug].data) {
+          repoState[slug].mode = repoState[slug].mode === 'snapshot' ? 'snapshot' : 'cached';
+          repoState[slug].label = repoState[slug].mode === 'snapshot' ? 'SYNCED' : 'CACHED';
+        } else {
+          repoState[slug] = { mode: '', label: 'STATIC', data: null };
+        }
+        applyCardTelemetry(card);
+        if (activeCard === card) renderBay(card, false);
+      });
+  }
+
+  function runGithubSync() {
+    var queue = [];
+    cards.forEach(function (card) {
+      var slug = card.getAttribute('data-repo-slug');
+      if (!slug) return;
+
+      var snapData = seedRepos && seedRepos[slug] ? seedRepos[slug] : null;
+      if (snapData) {
+        repoState[slug] = { mode: 'snapshot', label: 'SYNCED', data: snapData };
+        applyCardTelemetry(card);
+        if (activeCard === card) renderBay(card, false);
+        if (seedFresh) return;
+      }
+
+      var cached = storageGet(CACHE_PREFIX + slug);
+      if (cached && cached.data) {
+        repoState[slug] = { mode: 'cached', label: 'CACHED', data: cached.data };
+        applyCardTelemetry(card);
+        if (activeCard === card) renderBay(card, false);
+        if (Date.now() - (cached.ts || 0) < CACHE_TTL_MS) return;
+      }
+
+      queue.push(card);
+    });
+
+    if (!queue.length) return;
+    var idx = 0;
+    function worker() {
+      if (idx >= queue.length || rateLimited) return Promise.resolve();
+      var nextCard = queue[idx++];
+      return fetchOneCard(nextCard).then(worker);
+    }
+    var slots = Math.min(MAX_CONCURRENT, queue.length);
+    for (var s = 0; s < slots; s++) worker();
+  }
+
+  function applyFilter(filter) {
+    pinnedCard = null;
+    collapseMobile();
+    clearTimeout(hoverTimer);
+
+    cards.forEach(function (card) {
+      var st = card.getAttribute('data-status');
+      var show = filter === 'all' ||
+        (filter === 'active' && (st === 'active' || st === 'beta')) ||
+        (filter === 'beta' && st === 'beta') ||
+        (filter === 'wip' && st === 'wip');
+      card.hidden = !show;
+    });
+
+    updateGridMeta();
+    var vis = visibleCards();
+    if (vis.length > 0) {
+      var next = (activeCard && !activeCard.hidden) ? activeCard : vis[0];
+      selectCard(next, false);
+    }
+
+    filterBtns.forEach(function (btn) {
+      var on = btn.getAttribute('data-filter') === filter;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    requestAnimationFrame(updateRail);
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyFilter(btn.getAttribute('data-filter'));
+    });
+  });
+
+  dock.addEventListener('pointerenter', function () {
+    clearTimeout(hoverTimer);
+  });
+
+  cards.forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      var sel = window.getSelection ? String(window.getSelection()) : '';
+      if (sel && sel.trim().length > 0) return;
+
+      if (isDesktopMode()) {
+        clearTimeout(hoverTimer);
+        if (pinnedCard === card) {
+          pinnedCard = null;
+          renderBay(card, false);
+        } else {
+          pinnedCard = card;
+          selectCard(card, true);
+        }
+      } else {
+        toggleMobileCard(card);
+      }
+    });
+
+    card.addEventListener('keydown', function (e) {
+      if (e.target !== card) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (isDesktopMode()) {
+          pinnedCard = pinnedCard === card ? null : card;
+          selectCard(card, true);
+        } else {
+          toggleMobileCard(card);
+        }
+        return;
+      }
+      if (!isDesktopMode()) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        var vis = visibleCards();
+        var cur = vis.indexOf(card);
+        if (cur === -1) return;
+        e.preventDefault();
+        var nextIdx = cur;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (cur + 1) % vis.length;
+        else nextIdx = (cur - 1 + vis.length) % vis.length;
+        vis[nextIdx].focus();
+        selectCard(vis[nextIdx], true);
+      }
+    });
+
+    card.addEventListener('focus', function () {
+      if (isDesktopMode() && !pinnedCard) {
+        selectCard(card, true);
+      }
+    });
+
+    if (canHover) {
+      card.addEventListener('pointerenter', function () {
+        if (!isDesktopMode() || pinnedCard) return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(function () {
+          selectCard(card, true);
+        }, 90);
+      });
+      card.addEventListener('pointerleave', function () {
+        clearTimeout(hoverTimer);
+      });
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!isDesktopMode() && expandedMobileCard) {
+        var prev = expandedMobileCard;
+        collapseMobile();
+        prev.focus();
+      } else if (isDesktopMode() && pinnedCard) {
+        var p = pinnedCard;
+        pinnedCard = null;
+        renderBay(p, false);
+      }
+    }
+  });
+
+  if (typeof window.ResizeObserver === 'function') {
+    var ro = new ResizeObserver(function () { updateRail(); });
+    ro.observe(grid);
+    ro.observe(inspector);
+  } else {
+    window.addEventListener('resize', updateRail);
+  }
+
+  if (desktopMq) {
+    var onBpChange = function () {
+      if (isDesktopMode()) {
+        collapseMobile();
+        var vis = visibleCards();
+        if (vis.length && (!activeCard || activeCard.hidden)) {
+          selectCard(vis[0], false);
+        } else if (activeCard) {
+          renderBay(activeCard, false);
+        }
+        requestAnimationFrame(updateRail);
+      }
+    };
+    if (typeof desktopMq.addEventListener === 'function') desktopMq.addEventListener('change', onBpChange);
+    else if (typeof desktopMq.addListener === 'function') desktopMq.addListener(onBpChange);
+  }
+
+  updateGridMeta();
+  var initial = visibleCards()[0];
+  if (initial) {
+    selectCard(initial, false);
+    requestAnimationFrame(updateRail);
+  }
+
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(runGithubSync, { timeout: 600 });
+  } else {
+    setTimeout(runGithubSync, 120);
+  }
+})();
+</script>
+</body>
+</html>

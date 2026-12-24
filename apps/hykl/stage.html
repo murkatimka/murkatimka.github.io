@@ -1,0 +1,87 @@
+<div class="stage-frame mono" id="hyklStage" data-hotkeys="viewport">
+  <div class="menubar">
+    <div class="ws-tabs" role="tablist" aria-label="Active pane">
+      <button type="button" class="ws-btn active" role="tab" aria-selected="true" data-select-pane="0">Pane A</button>
+      <button type="button" class="ws-btn" role="tab" aria-selected="false" data-select-pane="1">Pane B</button>
+    </div>
+    <div class="menubar-right">
+      <span id="hyklStatus" class="menubar-status" role="status" aria-live="polite" aria-atomic="true">A: /Users/murka/src/hykl · 8 entries</span>
+    </div>
+  </div>
+
+  <div class="stage-body hykl-panes">
+    <div class="hykl-pane is-active" data-pane="0">
+      <div class="pane-tabs" id="tabs-0"></div>
+      <div class="pane-path">
+        <span class="pane-path-text" id="path-0"></span>
+        <span class="pane-badge" id="badge-0">FOCUS</span>
+      </div>
+      <div class="pane-list" id="list-0" role="listbox" aria-label="Left Pane Files"></div>
+      <div class="pane-foot">
+        <span id="foot-left-0"></span>
+        <span id="foot-right-0"></span>
+      </div>
+    </div>
+
+    <div class="hykl-pane" data-pane="1">
+      <div class="pane-tabs" id="tabs-1"></div>
+      <div class="pane-path">
+        <span class="pane-path-text" id="path-1"></span>
+        <span class="pane-badge" id="badge-1">IDLE</span>
+      </div>
+      <div class="pane-list" id="list-1" role="listbox" aria-label="Right Pane Files"></div>
+      <div class="pane-foot">
+        <span id="foot-left-1"></span>
+        <span id="foot-right-1"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-bar" id="filterBar">
+    <span class="filter-prompt">/</span>
+    <input type="text" class="filter-input" id="filterInput" placeholder="Filter active pane..." aria-label="Filter active pane" />
+    <button type="button" class="ctrl-btn" id="filterClearBtn">Esc</button>
+  </div>
+
+  <div class="quicklook-drawer" id="quickLookDrawer">
+    <div class="ql-head">
+      <span>QUICK LOOK // <strong id="qlTitle">file</strong></span>
+      <button type="button" class="ctrl-btn" id="qlCloseBtn">Close [Space]</button>
+    </div>
+    <pre class="ql-code" id="qlBody"></pre>
+  </div>
+
+  <div class="control-strip">
+    <div class="control-btns hykl-ctrl-btns">
+      <button type="button" class="ctrl-btn" data-action="down" aria-label="Move selection down (J)"><kbd>J</kbd> Down</button>
+      <button type="button" class="ctrl-btn" data-action="up" aria-label="Move selection up (K)"><kbd>K</kbd> Up</button>
+      <button type="button" class="ctrl-btn" data-action="switch" aria-label="Switch active pane (Tab)"><kbd>Tab</kbd> Pane</button>
+      <button type="button" class="ctrl-btn" data-action="filter" aria-label="Live incremental filter (/)"><kbd>/</kbd> Filter</button>
+      <button type="button" class="ctrl-btn" data-action="quicklook" aria-label="Quick Look preview (Space)"><kbd>Spc</kbd> Quick Look</button>
+    </div>
+    <div class="focus-hint">
+      J / K move · Tab / H / L pane · / filter · Space Quick Look ·
+      <button type="button" class="inline-link-btn" data-action="help">? Keymap (EN/RU/UA)</button>
+    </div>
+  </div>
+
+  <div class="help-overlay" id="helpOverlay" role="dialog" aria-label="Keymap Cheat Sheet">
+    <div>
+      <div class="help-head">
+        <span>HYKL KEYMAP // PHYSICAL KEYCODE ROUTER (EN / RU / UA)</span>
+        <button type="button" class="ctrl-btn" id="helpCloseBtn">Close [Esc]</button>
+      </div>
+      <div class="help-grid">
+        <div class="help-row"><span>Move selection down / up</span><kbd>J / K</kbd></div>
+        <div class="help-row"><span>Switch active pane</span><kbd>Tab / H / L</kbd></div>
+        <div class="help-row"><span>Live incremental filter</span><kbd>/</kbd></div>
+        <div class="help-row"><span>Quick Look preview</span><kbd>Space</kbd></div>
+        <div class="help-row"><span>Spotlight + recursive search</span><kbd>F</kbd></div>
+        <div class="help-row"><span>Batch Rename</span><kbd>Cmd+Shift+B</kbd></div>
+        <div class="help-row"><span>Theme switcher (masthead)</span><kbd>Graphite / Paper</kbd></div>
+        <div class="help-row"><span>Toggle this keymap overlay</span><kbd>?</kbd></div>
+      </div>
+    </div>
+    <div class="focus-hint">Physical keycodes ensure shortcuts work identically across EN, RU, and UA keyboard layouts.</div>
+  </div>
+</div>

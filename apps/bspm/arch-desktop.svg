@@ -1,0 +1,32 @@
+<svg class="arch-desktop" viewBox="0 0 900 170" role="img" aria-label="bspm horizontal architecture pipeline: skhd hotkeys, bspc CLI, bspm daemon, AXUIElement commit and bspm-bar">
+  <rect x="1" y="28" width="198" height="114" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="1" y="28" width="198" height="3" fill="var(--accent)"/>
+  <text x="16" y="54" font-size="10" font-weight="700" fill="var(--accent-text)">01 // HOTKEYS</text>
+  <text x="16" y="78" font-size="12" font-weight="600" fill="var(--ink)">skhd (external)</text>
+  <text x="16" y="100" font-size="10" fill="var(--muted)">Physical hotkeys call bspc</text>
+  <text x="16" y="116" font-size="10" fill="var(--muted)">No keylogger in bspm</text>
+  <line x1="199" y1="85" x2="227" y2="85" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="224,80 224,90 232,85" fill="var(--accent)"/>
+  <rect x="235" y="28" width="198" height="114" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="235" y="28" width="198" height="3" fill="var(--ink)"/>
+  <text x="250" y="54" font-size="10" font-weight="700" fill="var(--muted)">02 // CLIENT</text>
+  <text x="250" y="78" font-size="12" font-weight="600" fill="var(--ink)">bspc CLI</text>
+  <text x="250" y="100" font-size="10" fill="var(--muted)">Plain ASCII command</text>
+  <text x="250" y="116" font-size="10" fill="var(--muted)">AF_UNIX SOCK_STREAM</text>
+  <line x1="433" y1="85" x2="461" y2="85" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="458,80 458,90 466,85" fill="var(--accent)"/>
+  <rect x="469" y="28" width="198" height="114" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="469" y="28" width="198" height="3" fill="var(--ink)"/>
+  <text x="484" y="54" font-size="10" font-weight="700" fill="var(--muted)">03 // DAEMON</text>
+  <text x="484" y="78" font-size="12" font-weight="600" fill="var(--ink)">bspm (C17)</text>
+  <text x="484" y="100" font-size="10" fill="var(--muted)">Single-threaded CFRunLoop</text>
+  <text x="484" y="116" font-size="10" fill="var(--muted)">BSP + Master/Stack solver</text>
+  <line x1="667" y1="85" x2="695" y2="85" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="692,80 692,90 700,85" fill="var(--accent)"/>
+  <rect x="703" y="28" width="196" height="114" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="703" y="28" width="196" height="3" fill="var(--muted)"/>
+  <text x="718" y="54" font-size="10" font-weight="700" fill="var(--muted)">04 // COMMIT</text>
+  <text x="718" y="78" font-size="12" font-weight="600" fill="var(--ink)">AXUIElement Commit</text>
+  <text x="718" y="100" font-size="10" fill="var(--muted)">Accessibility API framing</text>
+  <text x="718" y="116" font-size="10" fill="var(--muted)">bspm-bar via subscribe</text>
+</svg>

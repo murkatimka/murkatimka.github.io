@@ -1,0 +1,23 @@
+<svg class="arch-mobile" viewBox="0 0 320 340" role="img" aria-label="Hykl vertical 3-layer architecture: C17 core, Objective-C AppKit UI, IPC and sync">
+  <rect x="10" y="8" width="300" height="92" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="10" y="8" width="4" height="92" fill="var(--accent)"/>
+  <text x="24" y="30" font-size="10.5" font-weight="700" fill="var(--accent-text)">01 // C17 CORE</text>
+  <text x="24" y="50" font-size="11" font-weight="600" fill="var(--ink)">VFS &amp; 7.72 KB Linear Arena</text>
+  <text x="24" y="68" font-size="9.5" fill="var(--muted)">bsdtar safe archive · zip-bomb guard</text>
+  <text x="24" y="84" font-size="9.5" fill="var(--muted)">Spotlight + recursive fs walk</text>
+  <line x1="160" y1="100" x2="160" y2="122" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="155,118 165,118 160,126" fill="var(--accent)"/>
+  <rect x="10" y="128" width="300" height="92" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="10" y="128" width="4" height="92" fill="var(--ink)"/>
+  <text x="24" y="150" font-size="10.5" font-weight="700" fill="var(--ink)">02 // OBJ-C APPKIT UI</text>
+  <text x="24" y="170" font-size="11" font-weight="600" fill="var(--ink)">Native Minimal (ARC)</text>
+  <text x="24" y="188" font-size="9.5" fill="var(--muted)">Flat 1px hairline views · 0 SwiftUI</text>
+  <text x="24" y="204" font-size="9.5" fill="var(--muted)">Keycode router (EN/RU/UA) + Quick Look</text>
+  <line x1="160" y1="220" x2="160" y2="242" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="155,238 165,238 160,246" fill="var(--accent)"/>
+  <rect x="10" y="248" width="300" height="82" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="10" y="248" width="4" height="82" fill="var(--muted)"/>
+  <text x="24" y="270" font-size="10.5" font-weight="700" fill="var(--muted)">03 // IPC &amp; SYNC</text>
+  <text x="24" y="290" font-size="11" font-weight="600" fill="var(--ink)">hykl:// &amp; ~/.config/hykl/theme</text>
+  <text x="24" y="308" font-size="9.5" fill="var(--muted)">Universal Binary arm64/x86_64</text>
+</svg>

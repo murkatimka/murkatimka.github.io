@@ -1,0 +1,31 @@
+<div class="stage-frame mono" id="starterStage" data-hotkeys="viewport">
+  <div class="menubar">
+    <div class="ws-tabs" role="tablist" aria-label="Stage modes">
+      <button type="button" class="ws-btn active" role="tab" aria-selected="true" data-mode="0">1</button>
+      <button type="button" class="ws-btn" role="tab" aria-selected="false" data-mode="1">2</button>
+    </div>
+    <div class="menubar-right">
+      <span id="starterStatus" class="menubar-status" role="status" aria-live="polite" aria-atomic="true">MODE 1 · READY</span>
+    </div>
+  </div>
+  <div class="stage-body">
+    <div class="starter-pane" id="starterPane">
+      <div class="starter-readout">
+        <div class="starter-label">SIGNAL CHANNEL</div>
+        <div class="starter-value" id="starterValue">047857 · IDLE</div>
+      </div>
+      <div class="starter-bars" aria-hidden="true">
+        <div class="starter-bar is-active" style="width:78%"></div>
+        <div class="starter-bar" style="width:52%"></div>
+        <div class="starter-bar" style="width:64%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="control-strip">
+    <div class="control-btns starter-btns">
+      <button type="button" class="ctrl-btn" data-action="ping"><kbd>P</kbd> Ping</button>
+      <button type="button" class="ctrl-btn" data-action="toggle"><kbd>M</kbd> Mode</button>
+    </div>
+    <div class="focus-hint">1–2 switch mode · P trigger status flash · Hotkeys pause automatically when scrolled out of view</div>
+  </div>
+</div>
