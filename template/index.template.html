@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}" />
+<meta name="theme-color" content="#111214" />
+<meta property="og:title" content="{{OG_TITLE}}" />
+<meta property="og:description" content="{{OG_DESCRIPTION}}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{{OG_URL}}" />
+<link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
+<style id="core-css">
+/* SLOT:CORE_CSS */
+</style>
+<style id="app-theme-tokens">
+/* SLOT:THEME_VARS */
+</style>
+<style id="stage-css">
+/* SLOT:STAGE_CSS */
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link mono">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a href="#playground" class="brand" aria-label="{{BRAND_BACK_LABEL}}">
+      <!-- SLOT:BRAND_ICON -->
+      <span class="brand-wordmark mono">{{APP_NAME}}</span>
+      <span class="brand-tag mono">{{APP_VERSION}}</span>
+    </a>
+    <nav class="masthead-nav mono" aria-label="Primary">
+      <!-- SLOT:NAV -->
+    </nav>
+    <div class="masthead-right mono">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" class="theme-opt active" data-set-theme="graphite" aria-pressed="true" aria-label="Graphite dark theme">Graphite</button>
+        <button type="button" class="theme-opt" data-set-theme="paper" aria-pressed="false" aria-label="Paper light theme">Paper</button>
+      </div>
+      <a class="gh-link" href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="shell shell-bordered" tabindex="-1">
+  <section id="playground" class="hero">
+    <div class="hero-head">
+      <p class="hero-kicker mono"><span>{{HERO_KICKER_ACCENT}}</span>{{HERO_KICKER_REST}}</p>
+      <h1 class="hero-title">{{HERO_TITLE}}</h1>
+      <p class="hero-sub"><!-- SLOT:HERO_SUB --></p>
+      <div class="hero-actions mono">
+        <!-- SLOT:HERO_ACTIONS -->
+      </div>
+    </div>
+    <!-- SLOT:STAGE -->
+  </section>
+
+  <section class="telemetry-grid mono" aria-label="{{TELEMETRY_ARIA}}">
+    <!-- SLOT:TELEMETRY -->
+  </section>
+
+  <section id="architecture" class="section" aria-labelledby="sec-arch-title">
+    <div class="section-head mono">
+      <h2 id="sec-arch-title" class="section-kicker"><span>01</span> / ARCHITECTURE</h2>
+      <div class="section-meta">{{ARCH_META}}</div>
+    </div>
+    <div class="arch-diagram-wrap">
+      <!-- SLOT:ARCH_MOBILE -->
+      <!-- SLOT:ARCH_DESKTOP -->
+      <!-- SLOT:SHOT_SLOT -->
+    </div>
+    <div class="principles-grid">
+      <!-- SLOT:PRINCIPLES -->
+    </div>
+  </section>
+
+  <section id="install" class="section" aria-labelledby="sec-install-title">
+    <div class="section-head mono">
+      <h2 id="sec-install-title" class="section-kicker"><span>02</span> / INSTALL &amp; CONFIG</h2>
+      <div class="section-meta">{{INSTALL_META}}</div>
+    </div>
+    <div class="install-grid">
+      <!-- SLOT:INSTALL_BLOCKS -->
+    </div>
+    <p class="install-note mono"><!-- SLOT:INSTALL_NOTE --></p>
+  </section>
+
+  <section id="ecosystem" class="section" aria-labelledby="sec-eco-title">
+    <div class="section-head mono">
+      <h2 id="sec-eco-title" class="section-kicker"><span>03</span> / INSTRUMENT FAMILY</h2>
+      <div class="section-meta">{{ECO_META}}</div>
+    </div>
+    <div class="eco-grid">
+      <!-- SLOT:ECOSYSTEM -->
+    </div>
+  </section>
+</main>
+
+<footer class="shell site-footer mono">
+  <div>{{FOOTER_SUMMARY}}</div>
+  <div><!-- SLOT:FOOTER_LINKS --></div>
+</footer>
+
+<script>
+/* SLOT:CORE_JS */
+</script>
+<script>
+/* SLOT:STAGE_JS */
+</script>
+</body>
+</html>

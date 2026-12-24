@@ -1,0 +1,246 @@
+{
+  "slug": "hykl",
+  "name": "Hykl",
+  "version": "v0.4.0",
+  "license": "MIT",
+  "language": "C17",
+  "palette": {
+    "accent": "#D92D20",
+    "accentInk": "#FFFFFF",
+    "accentTextGraphite": "#F87171",
+    "accentTextPaper": "#D92D20"
+  },
+  "meta": {
+    "title": "hykl",
+    "description": "Native dual-pane file manager for macOS. C17 core, Objective-C AppKit UI, Universal Binary arm64/x86_64, zero external dependencies.",
+    "ogTitle": "hykl — Native Dual-Pane File Manager for macOS",
+    "ogDescription": "C17 core, Objective-C AppKit UI, Universal Binary arm64/x86_64, zero external dependencies.",
+    "ogUrl": "https://murkatimka.github.io/hykl/"
+  },
+  "links": {
+    "github": "https://github.com/murkatimka/hykl",
+    "releases": "https://github.com/murkatimka/hykl/releases",
+    "issues": "https://github.com/murkatimka/hykl/issues"
+  },
+  "brand": {
+    "backLabel": "Hykl — back to dual-pane simulator",
+    "iconSvg": "<svg class=\"brand-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"114\" y=\"126\" width=\"46\" height=\"260\" fill=\"#141413\"/><rect x=\"352\" y=\"126\" width=\"46\" height=\"260\" fill=\"#141413\"/><rect x=\"255\" y=\"126\" width=\"2\" height=\"260\" fill=\"#C7C5BB\"/><rect x=\"114\" y=\"234\" width=\"141\" height=\"44\" fill=\"#141413\"/><rect x=\"257\" y=\"234\" width=\"141\" height=\"44\" fill=\"{{ACCENT}}\"/><rect x=\"176\" y=\"148\" width=\"60\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"176\" y=\"168\" width=\"42\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"176\" y=\"338\" width=\"54\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"176\" y=\"358\" width=\"36\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"148\" width=\"56\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"168\" width=\"44\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"338\" width=\"48\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"358\" width=\"60\" height=\"6\" fill=\"#A8A69D\"/><circle cx=\"375\" cy=\"96\" r=\"5\" fill=\"#141413\" opacity=\"0.25\"/></svg>",
+    "faviconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"114\" y=\"126\" width=\"46\" height=\"260\" fill=\"#141413\"/><rect x=\"352\" y=\"126\" width=\"46\" height=\"260\" fill=\"#141413\"/><rect x=\"255\" y=\"126\" width=\"2\" height=\"260\" fill=\"#C7C5BB\"/><rect x=\"114\" y=\"234\" width=\"141\" height=\"44\" fill=\"#141413\"/><rect x=\"257\" y=\"234\" width=\"141\" height=\"44\" fill=\"{{ACCENT}}\"/><rect x=\"176\" y=\"148\" width=\"60\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"176\" y=\"168\" width=\"42\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"176\" y=\"338\" width=\"54\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"176\" y=\"358\" width=\"36\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"148\" width=\"56\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"168\" width=\"44\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"338\" width=\"48\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"358\" width=\"60\" height=\"6\" fill=\"#A8A69D\"/><circle cx=\"375\" cy=\"96\" r=\"5\" fill=\"#141413\" opacity=\"0.25\"/></svg>"
+  },
+  "nav": [
+    {
+      "label": "Playground",
+      "href": "#playground"
+    },
+    {
+      "label": "Architecture",
+      "href": "#architecture"
+    },
+    {
+      "label": "Install",
+      "href": "#install"
+    }
+  ],
+  "hero": {
+    "kickerAccent": "HYKL",
+    "kickerRest": " · C17 core · Objective-C AppKit UI · Universal Binary arm64/x86_64",
+    "title": "Native dual-pane file manager for macOS.",
+    "subtitle": [
+      {
+        "code": "C17"
+      },
+      {
+        "text": " core, Objective-C "
+      },
+      {
+        "code": "AppKit"
+      },
+      {
+        "text": " UI, zero external dependencies. Flat 1px geometry for Universal Binary ("
+      },
+      {
+        "code": "arm64/x86_64"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "code": "macOS 12+"
+      },
+      {
+        "text": ")."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Download Release",
+        "linkKey": "releases",
+        "primary": true
+      },
+      {
+        "label": "Source on GitHub",
+        "linkKey": "github",
+        "primary": false
+      }
+    ]
+  },
+  "telemetryAria": "Benchmark Telemetry",
+  "telemetry": [
+    {
+      "value": "2.16 ms",
+      "label": "Read (/usr/bin, 924 files)"
+    },
+    {
+      "value": "0.18 ms",
+      "label": "Sort (Timsort / C17)"
+    },
+    {
+      "value": "7.72 KB",
+      "label": "Arena Allocator"
+    },
+    {
+      "value": "0",
+      "label": "External Dependencies"
+    }
+  ],
+  "architecture": {
+    "meta": "C17 core → Obj-C AppKit UI → IPC · /usr/bin · 924 entries",
+    "principles": [
+      {
+        "title": "Dual-Pane, Tabs & Live Filter",
+        "body": [
+          {
+            "text": "Symmetric left and right panes with independent tab stacks, instant directory switching, and live incremental filtering via "
+          },
+          {
+            "code": "/"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      {
+        "title": "7.72 KB Linear Arena & Safe Archives",
+        "body": [
+          {
+            "text": "Single contiguous arena slab (~8.5 bytes overhead/entry, zero per-file "
+          },
+          {
+            "code": "malloc()"
+          },
+          {
+            "text": " calls) paired with "
+          },
+          {
+            "code": "bsdtar"
+          },
+          {
+            "text": " inspection and zip-bomb entry/ratio guards."
+          }
+        ]
+      },
+      {
+        "title": "Keycode Router, Quick Look & hykl://",
+        "body": [
+          {
+            "text": "Physical keycode routing across EN, RU, and UA layouts with "
+          },
+          {
+            "code": "?"
+          },
+          {
+            "text": " help, "
+          },
+          {
+            "code": "Space"
+          },
+          {
+            "text": " Quick Look, "
+          },
+          {
+            "code": "Cmd+Shift+B"
+          },
+          {
+            "text": " batch rename, Spotlight + recursive search, and "
+          },
+          {
+            "code": "hykl://"
+          },
+          {
+            "text": " / "
+          },
+          {
+            "code": "~/.config/hykl/theme"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ]
+  },
+  "install": {
+    "meta": "Xcode CLT only · Universal Binary arm64/x86_64 · macOS 12+",
+    "blocks": [
+      {
+        "title": "Build from Source (arm64 + x86_64)",
+        "ariaLabel": "Copy build commands",
+        "code": "git clone https://github.com/murkatimka/hykl.git\ncd hykl\nmake && make install\n# Installs /Applications/Hykl.app (Universal Binary)"
+      },
+      {
+        "title": "Theme Sync & URL Scheme",
+        "ariaLabel": "Copy theme sync and URL scheme commands",
+        "code": "# Sync active theme live across instances\necho \"braun-graphite\" > ~/.config/hykl/theme\n\n# Open directory directly in Hykl\nopen \"hykl:///usr/bin\""
+      },
+      {
+        "title": "Default Keybindings",
+        "ariaLabel": "Copy default keybindings",
+        "code": "j / k          move selection down / up\nTab / h / l    switch active pane\n/              live incremental filter\nSpace          Quick Look preview\nf              Spotlight + recursive search\nCmd+Shift+B    Batch Rename\n?              keymap cheat-sheet overlay"
+      }
+    ],
+    "note": [
+      {
+        "text": "Physical keycodes ensure shortcuts work identically across EN, RU, and UA keyboard layouts. Built with Xcode Command Line Tools ("
+      },
+      {
+        "code": "clang"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "code": "make"
+      },
+      {
+        "text": ") on "
+      },
+      {
+        "code": "macOS 12+"
+      },
+      {
+        "text": " with zero external runtime dependencies."
+      }
+    ]
+  },
+  "ecosystem": {
+    "meta": "Native macOS toolchain"
+  },
+  "footer": {
+    "summary": "HYKL v0.4.0 · NATIVE MACOS FILE MANAGER · MIT LICENSE",
+    "links": [
+      {
+        "label": "GitHub",
+        "linkKey": "github"
+      },
+      {
+        "label": "Releases",
+        "linkKey": "releases"
+      },
+      {
+        "label": "Issues",
+        "linkKey": "issues"
+      }
+    ]
+  }
+}

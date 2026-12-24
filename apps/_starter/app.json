@@ -1,0 +1,129 @@
+{
+  "slug": "_starter",
+  "name": "Kestrel",
+  "version": "v0.1.0",
+  "license": "MIT",
+  "language": "C17",
+  "ecosystemFile": "apps/_starter/ecosystem.sample.json",
+  "palette": {
+    "accent": "#047857",
+    "accentInk": "#FFFFFF",
+    "accentTextGraphite": "#34D399",
+    "accentTextPaper": "#047857"
+  },
+  "meta": {
+    "title": "Kestrel",
+    "description": "Minimal native macOS instrument starter template. Pure C17, zero external dependencies, deterministic CLI contract.",
+    "ogTitle": "Kestrel — Native macOS Instrument Starter",
+    "ogDescription": "Reference starter build proving full decoupling of tokens, accent color, stage contract, and ecosystem registry.",
+    "ogUrl": "https://example.github.io/kestrel/"
+  },
+  "links": {
+    "github": "https://github.com/example/kestrel",
+    "releases": "https://github.com/example/kestrel/releases",
+    "issues": "https://github.com/example/kestrel/issues",
+    "docs": "https://github.com/example/kestrel/tree/main/docs"
+  },
+  "brand": {
+    "backLabel": "Kestrel — back to bench",
+    "iconSvg": "<svg class=\"brand-icon\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"118\" y=\"130\" width=\"276\" height=\"52\" fill=\"#141413\"/><rect x=\"118\" y=\"202\" width=\"170\" height=\"180\" fill=\"none\" stroke=\"#141413\" stroke-width=\"10\"/><rect x=\"308\" y=\"202\" width=\"86\" height=\"180\" fill=\"{{ACCENT}}\"/></svg>",
+    "faviconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"118\" y=\"130\" width=\"276\" height=\"52\" fill=\"#141413\"/><rect x=\"118\" y=\"202\" width=\"170\" height=\"180\" fill=\"none\" stroke=\"#141413\" stroke-width=\"10\"/><rect x=\"308\" y=\"202\" width=\"86\" height=\"180\" fill=\"{{ACCENT}}\"/></svg>"
+  },
+  "nav": [
+    { "label": "Bench", "href": "#playground" },
+    { "label": "Architecture", "href": "#architecture" },
+    { "label": "Install", "href": "#install" }
+  ],
+  "hero": {
+    "kickerAccent": "STARTER",
+    "kickerRest": " · Zero-dependency template · Single-file dist",
+    "title": "Starter specification for a native utility.",
+    "subtitle": [
+      { "text": "Replace " },
+      { "code": "app.json" },
+      { "text": ", SVG diagrams, and the stage module to publish a new instrument with its own WCAG-verified accent color." }
+    ],
+    "actions": [
+      { "label": "Build from source", "href": "#install", "primary": true },
+      { "label": "Release v0.1.0", "linkKey": "releases", "primary": false }
+    ]
+  },
+  "telemetryAria": "Kestrel specifications",
+  "telemetry": [
+    { "value": "C17", "label": "Single compilation unit" },
+    { "value": "0", "label": "External dependencies" },
+    { "value": "< 1 ms", "label": "IPC round-trip latency" },
+    { "value": "MIT", "label": "Permissive license" }
+  ],
+  "architecture": {
+    "meta": "Minimal 3-stage pipeline · POSIX kqueue",
+    "shot": {
+      "caption": "Schematic capture slot (.shot-frame) — drop a real PNG or SVG here",
+      "meta": "16:10 · STATIC FALLBACK",
+      "inlineSvg": "<svg viewBox=\"0 0 800 260\" role=\"img\" aria-label=\"Schematic preview inside shot-frame\"><rect width=\"800\" height=\"260\" fill=\"var(--bg)\"/><rect x=\"24\" y=\"24\" width=\"240\" height=\"212\" fill=\"var(--surface)\" stroke=\"var(--line-strong)\" stroke-width=\"1\"/><rect x=\"24\" y=\"24\" width=\"240\" height=\"4\" fill=\"var(--accent)\"/><rect x=\"280\" y=\"24\" width=\"496\" height=\"212\" fill=\"var(--surface)\" stroke=\"var(--line-strong)\" stroke-width=\"1\"/><rect x=\"44\" y=\"52\" width=\"120\" height=\"8\" fill=\"var(--wire-strong)\"/><rect x=\"44\" y=\"74\" width=\"180\" height=\"6\" fill=\"var(--wire)\"/><rect x=\"44\" y=\"90\" width=\"150\" height=\"6\" fill=\"var(--wire)\"/><rect x=\"304\" y=\"52\" width=\"180\" height=\"8\" fill=\"var(--wire-strong)\"/><rect x=\"304\" y=\"76\" width=\"420\" height=\"6\" fill=\"var(--wire)\"/><rect x=\"304\" y=\"94\" width=\"360\" height=\"6\" fill=\"var(--wire)\"/><rect x=\"304\" y=\"128\" width=\"448\" height=\"84\" fill=\"var(--surface-alt)\" stroke=\"var(--line)\" stroke-width=\"1\"/></svg>"
+    },
+    "principles": [
+      {
+        "title": "Single Accent Token",
+        "body": [
+          { "text": "Only four accent values live in " },
+          { "code": "app.json" },
+          { "text": ". Neutrals, spacing, and 1px hairlines remain invariant across the entire instrument family." }
+        ]
+      },
+      {
+        "title": "Pluggable Stage Contract",
+        "body": [
+          { "text": "Swap " },
+          { "code": "stage.html" },
+          { "text": " and " },
+          { "code": "stage.js" },
+          { "text": " for a live simulator, dual-pane browser, launcher prompt, or a static " },
+          { "code": ".shot-frame" },
+          { "text": "." }
+        ]
+      },
+      {
+        "title": "Static Meta & Offline Dist",
+        "body": [
+          { "text": "The build script emits one self-contained HTML file with static Open Graph tags and inline data-URI favicon for instant " },
+          { "code": "file://" },
+          { "text": " preview." }
+        ]
+      }
+    ]
+  },
+  "install": {
+    "meta": "macOS + Xcode CLT · host-native clang · MIT",
+    "blocks": [
+      {
+        "title": "Build from Source",
+        "ariaLabel": "Copy build commands",
+        "code": "git clone https://github.com/example/kestrel\ncd kestrel\nmake && make test"
+      },
+      {
+        "title": "~/.config/kestrel/config",
+        "ariaLabel": "Copy sample config",
+        "code": "interval_ms = 250\nsocket = /tmp/kestrel.sock\nformat = tabular"
+      }
+    ],
+    "note": [
+      { "text": "Template starter documentation lives in " },
+      { "label": "docs/", "linkKey": "docs" },
+      { "text": ". Replace all placeholder links in " },
+      { "code": "app.json" },
+      { "text": " before publishing." }
+    ]
+  },
+  "ecosystem": {
+    "meta": "Sample registry preview"
+  },
+  "footer": {
+    "summary": "KESTREL v0.1.0 · STARTER TEMPLATE INSTRUMENT · MIT LICENSE",
+    "links": [
+      { "label": "GitHub", "linkKey": "github" },
+      { "label": "Releases", "linkKey": "releases" },
+      { "label": "Issues", "linkKey": "issues" }
+    ]
+  }
+}

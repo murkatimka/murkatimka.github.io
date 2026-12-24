@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+
+# Node / зависимости / логи
+node_modules/
+*.log
+
+# Секреты и локальное окружение
+.env
+.env.*
+
+# Редакторы и временные файлы
+.vscode/
+.idea/
+*.tmp
+*.bak
+
+# Генерируемые артефакты (собираются чисто в GitHub Actions)
+/dist/
+/data/github-stats.json
+
+# Локальные одноразовые скрипты
+/setup.sh
+/setup_autodiscover.mjs
+/finalize_hub.mjs
+/polish_hub.mjs
+/update_hub_interactive.mjs
+/update_hub_cards.mjs
+/create_hub.mjs
+/sync_hykl.mjs

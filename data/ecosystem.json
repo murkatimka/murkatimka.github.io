@@ -1,0 +1,58 @@
+{
+  "suiteUrl": "https://murkatimka.github.io/",
+  "suiteName": "Native macOS toolchain",
+  "apps": [
+    {
+      "id": "bspm",
+      "name": "bspm",
+      "status": "active",
+      "category": "window-manager",
+      "order": 1,
+      "shortDesc": "BSP tiling window manager · C17 daemon + optional AppKit bar.",
+      "stack": "C17 · AppKit",
+      "version": "v1.1.0",
+      "palette": {
+        "accent": "#2563EB",
+        "accentInk": "#FFFFFF",
+        "accentTextGraphite": "#60A5FA",
+        "accentTextPaper": "#2563EB"
+      },
+      "repoUrl": "https://github.com/murkatimka/bspm",
+      "liveUrl": "https://murkatimka.github.io/bspm/",
+      "iconSvg": "<svg class=\"eco-icon\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"114\" y=\"126\" width=\"134\" height=\"260\" fill=\"#141413\"/><rect x=\"269\" y=\"131\" width=\"124\" height=\"114\" fill=\"none\" stroke=\"#141413\" stroke-width=\"10\"/><rect x=\"269\" y=\"269\" width=\"50\" height=\"112\" fill=\"none\" stroke=\"#A8A69D\" stroke-width=\"10\"/><rect x=\"336\" y=\"264\" width=\"62\" height=\"122\" fill=\"{{ACCENT}}\"/></svg>"
+    },
+    {
+      "id": "hykl",
+      "name": "Hykl",
+      "status": "active",
+      "category": "file-manager",
+      "order": 2,
+      "shortDesc": "Dual-pane file manager · C17 core + AppKit UI.",
+      "stack": "C17 · AppKit · Universal",
+      "version": "v0.4.0",
+      "palette": {
+        "accent": "#D92D20",
+        "accentInk": "#FFFFFF",
+        "accentTextGraphite": "#F87171",
+        "accentTextPaper": "#D92D20"
+      },
+      "repoUrl": "https://github.com/murkatimka/hykl",
+      "liveUrl": "https://murkatimka.github.io/hykl/",
+      "iconSvg": "<svg class=\"eco-icon\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"#F2F1EC\" stroke=\"#D2D0C6\" stroke-width=\"1.5\"/><rect x=\"114\" y=\"126\" width=\"46\" height=\"260\" fill=\"#141413\"/><rect x=\"352\" y=\"126\" width=\"46\" height=\"260\" fill=\"#141413\"/><rect x=\"255\" y=\"126\" width=\"2\" height=\"260\" fill=\"#C7C5BB\"/><rect x=\"114\" y=\"234\" width=\"141\" height=\"44\" fill=\"#141413\"/><rect x=\"257\" y=\"234\" width=\"141\" height=\"44\" fill=\"{{ACCENT}}\"/><rect x=\"176\" y=\"148\" width=\"60\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"176\" y=\"168\" width=\"42\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"176\" y=\"338\" width=\"54\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"176\" y=\"358\" width=\"36\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"148\" width=\"56\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"168\" width=\"44\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"338\" width=\"48\" height=\"6\" fill=\"#A8A69D\"/><rect x=\"276\" y=\"358\" width=\"60\" height=\"6\" fill=\"#A8A69D\"/><circle cx=\"375\" cy=\"96\" r=\"5\" fill=\"#141413\" opacity=\"0.25\"/></svg>"
+    },
+    {
+      "id": "spirk",
+      "name": "Spirk",
+      "status": "wip",
+      "category": "launcher",
+      "order": 3,
+      "shortDesc": "Keyboard launcher · In development.",
+      "stack": "C17 · AppKit",
+      "version": "WIP",
+      "palette": null,
+      "repoUrl": "https://github.com/murkatimka",
+      "liveUrl": null,
+      "iconSvg": "<svg class=\"eco-icon\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"50\" y=\"50\" width=\"412\" height=\"412\" rx=\"92\" fill=\"none\" stroke=\"#A8A69D\" stroke-width=\"6\" stroke-dasharray=\"18 14\"/><rect x=\"122\" y=\"234\" width=\"268\" height=\"44\" fill=\"none\" stroke=\"#A8A69D\" stroke-width=\"6\"/><rect x=\"142\" y=\"248\" width=\"16\" height=\"16\" fill=\"#A8A69D\"/></svg>"
+    }
+  ]
+}

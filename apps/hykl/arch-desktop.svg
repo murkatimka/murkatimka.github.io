@@ -1,0 +1,27 @@
+<svg class="arch-desktop" viewBox="0 0 900 170" role="img" aria-label="Hykl horizontal 3-layer architecture: C17 core, Objective-C AppKit UI, IPC and sync">
+  <rect x="1" y="24" width="276" height="122" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="1" y="24" width="276" height="3" fill="var(--accent)"/>
+  <text x="16" y="48" font-size="10" font-weight="700" fill="var(--accent-text)">01 // C17 CORE</text>
+  <text x="16" y="70" font-size="12" font-weight="600" fill="var(--ink)">VFS &amp; Linear Arena</text>
+  <text x="16" y="94" font-size="9.5" fill="var(--muted)">7.72 KB slab · 2.16 read + 0.18 sort ms</text>
+  <text x="16" y="112" font-size="9.5" fill="var(--muted)">bsdtar zip-bomb guard · Spotlight walk</text>
+  <text x="16" y="130" font-size="9.5" fill="var(--muted)">0 external dependencies</text>
+  <line x1="277" y1="85" x2="307" y2="85" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="304,80 304,90 312,85" fill="var(--accent)"/>
+  <rect x="312" y="24" width="276" height="122" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="312" y="24" width="276" height="3" fill="var(--ink)"/>
+  <text x="327" y="48" font-size="10" font-weight="700" fill="var(--ink)">02 // OBJ-C APPKIT UI</text>
+  <text x="327" y="70" font-size="12" font-weight="600" fill="var(--ink)">Native Minimal (ARC)</text>
+  <text x="327" y="94" font-size="9.5" fill="var(--muted)">Flat 1px hairline views · 0 SwiftUI</text>
+  <text x="327" y="112" font-size="9.5" fill="var(--muted)">EN/RU/UA keycode router · Batch Rename</text>
+  <text x="327" y="130" font-size="9.5" fill="var(--muted)">Inline Quick Look (Space)</text>
+  <line x1="588" y1="85" x2="618" y2="85" stroke="var(--accent)" stroke-width="1.5"/>
+  <polygon points="615,80 615,90 623,85" fill="var(--accent)"/>
+  <rect x="623" y="24" width="276" height="122" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1"/>
+  <rect x="623" y="24" width="276" height="3" fill="var(--muted)"/>
+  <text x="638" y="48" font-size="10" font-weight="700" fill="var(--muted)">03 // IPC &amp; SYNC</text>
+  <text x="638" y="70" font-size="12" font-weight="600" fill="var(--ink)">hykl:// &amp; Config</text>
+  <text x="638" y="94" font-size="9.5" fill="var(--muted)">hykl:// URL scheme directory open</text>
+  <text x="638" y="112" font-size="9.5" fill="var(--muted)">Live sync via ~/.config/hykl/theme</text>
+  <text x="638" y="130" font-size="9.5" fill="var(--muted)">Universal Binary arm64 + x86_64</text>
+</svg>
