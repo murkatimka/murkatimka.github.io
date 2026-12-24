@@ -460,9 +460,9 @@ function buildHub() {
 
   let out = template;
   const textSlots = {
-    '{{PAGE_TITLE}}': 'Instruments — Native macOS Toolchain',
+    '{{PAGE_TITLE}}': 'Instruments',
     '{{META_DESCRIPTION}}': 'Catalog of native macOS utilities in pure C17 and AppKit. Zero external dependencies, keyboard-driven design.',
-    '{{OG_TITLE}}': 'Instruments — Native macOS Toolchain',
+    '{{OG_TITLE}}': 'Instruments',
     '{{OG_DESCRIPTION}}': 'Monochrome instrument catalog for native macOS tools built on public Apple frameworks.',
     '{{OG_URL}}': escapeHtml(eco.suiteUrl || 'https://murkatimka.github.io/'),
     '{{OG_IMAGE}}': escapeHtml((eco.suiteUrl || 'https://murkatimka.github.io/') + 'og-hub.svg'),
