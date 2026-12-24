@@ -168,9 +168,17 @@ function renderEcosystem(ecoData, currentSlug) {
       return '<div class="eco-card is-current">' + bodyHtml + '<span class="eco-arrow mono">CURRENT</span></div>';
     }
 
-    const href = assertSafeUrl(item.repoUrl || item.liveUrl, 'ecosystem:' + item.id + '.repoUrl');
-    const arrowText = isWip ? 'SOON →' : 'GITHUB →';
-    return '<a class="eco-card" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' +
+    const liveUrl = !isWip && typeof item.liveUrl === 'string' && item.liveUrl.trim()
+      ? item.liveUrl.trim()
+      : null;
+    const href = assertSafeUrl(liveUrl || item.repoUrl, 'ecosystem:' + item.id + (liveUrl ? '.liveUrl' : '.repoUrl'));
+    const suiteBase = typeof ecoData.suiteUrl === 'string' && ecoData.suiteUrl.trim()
+      ? ecoData.suiteUrl.trim().replace(/\/?$/, '/')
+      : '';
+    const isSameSite = Boolean(liveUrl && suiteBase && href.startsWith(suiteBase));
+    const extAttr = isSameSite ? '' : ' target="_blank" rel="noopener noreferrer"';
+    const arrowText = isWip ? 'SOON →' : (liveUrl ? 'OPEN →' : 'GITHUB →');
+    return '<a class="eco-card" href="' + escapeHtml(href) + '"' + extAttr + '>' +
       bodyHtml +
       '<span class="eco-arrow mono">' + arrowText + '</span>' +
       '</a>';
