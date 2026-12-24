@@ -342,7 +342,8 @@ function buildApp(slug) {
   const installBlocksHtml = app.install.blocks.map((blk, idx) => {
     assertFields(blk, ['title', 'code', 'ariaLabel'], slug + '.install.blocks[' + idx + ']');
     const id = 'code-block-' + idx;
-    return '<div class="install-col">' +
+    const isPrimary = blk.primary === true || (idx === 0 && app.install.blocks.length === 3);
+    return '<div class="install-col' + (isPrimary ? ' install-col--primary' : '') + '">' +
       '<div class="install-head mono">' +
         '<span class="install-title">' + escapeHtml(blk.title) + '</span>' +
         '<button type="button" class="copy-btn" data-copy="' + id + '" aria-label="' + escapeHtml(blk.ariaLabel) + '">COPY</button>' +
