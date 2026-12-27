@@ -75,7 +75,7 @@
 
 .hykl-stage { color: var(--h-ink); min-width: 0; }
 .hykl-theme-bar { border: 1px solid var(--h-line-strong); background-color: var(--h-surface); margin-bottom: 12px; }
-.hykl-theme-bar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--h-line); background-color: var(--h-surface-alt); font-size: 10px; color: var(--h-muted); letter-spacing: 0.04em; }
+.hykl-theme-bar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--h-line); background-color: var(--h-surface-alt); font-size: 11px; color: var(--h-muted); letter-spacing: 0.04em; }
 .hykl-theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hykl-theme-btn { display: flex; align-items: center; gap: 7px; padding: 8px 10px; font-size: 11px; color: var(--h-muted); border-right: 1px solid var(--h-line); border-bottom: 1px solid var(--h-line); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hykl-theme-btn:nth-child(2n) { border-right: none; }
@@ -86,11 +86,11 @@
 
 .hykl-window { position: relative; border: 1px solid var(--h-line-strong); background-color: var(--h-surface); font-size: 12px; overflow: clip; }
 .hykl-window:focus-visible { outline: 2px solid var(--h-accent-text); outline-offset: 2px; }
-.hykl-titlebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--h-line); background-color: var(--h-surface-alt); font-size: 10px; }
+.hykl-titlebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--h-line); background-color: var(--h-surface-alt); font-size: 11px; }
 .hykl-dots { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .hykl-dot { width: 8px; height: 8px; border: 1px solid var(--h-line-strong); }
 .hykl-dot.active { background-color: var(--h-accent); border-color: var(--h-accent); }
-.hykl-win-meta { color: var(--h-muted); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hykl-win-meta { color: var(--h-muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .hykl-mobile-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--h-line); background-color: var(--h-bg); }
 .hykl-pane-toggle { padding: 8px 10px; font-size: 11px; color: var(--h-muted); border-right: 1px solid var(--h-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
@@ -105,7 +105,7 @@
 .hykl-pane-tab.active { background-color: var(--h-surface); color: var(--h-ink); font-weight: 600; }
 .hykl-pane-path { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--h-line); font-size: 11px; color: var(--h-muted); }
 .hykl-pane-path-text { color: var(--h-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hykl-pane-badge { font-size: 9px; padding: 1px 5px; border: 1px solid var(--h-line-strong); color: var(--h-muted); flex-shrink: 0; }
+.hykl-pane-badge { font-size: 11px; padding: 1px 5px; border: 1px solid var(--h-line-strong); color: var(--h-muted); flex-shrink: 0; }
 .hykl-pane.is-active .hykl-pane-badge { background-color: var(--h-accent); border-color: var(--h-accent); color: var(--h-accent-ink); font-weight: 600; }
 
 .hykl-pane-list { flex: 1; padding: 4px 0; }
@@ -118,7 +118,7 @@
 .hykl-file-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hykl-file-size { font-size: 11px; color: var(--h-muted); text-align: right; white-space: nowrap; }
 .hykl-file-perm { display: none; font-size: 11px; color: var(--h-muted); white-space: nowrap; }
-.hykl-pane-foot { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--h-line); background-color: var(--h-bg); font-size: 10px; color: var(--h-muted); }
+.hykl-pane-foot { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--h-line); background-color: var(--h-bg); font-size: 11px; color: var(--h-muted); }
 
 .hykl-filter-bar { display: none; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid var(--h-accent); background-color: var(--h-bg); }
 .hykl-filter-bar.open { display: flex; }
@@ -136,20 +136,20 @@
 .hykl-key-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; font-size: 11px; border: 1px solid var(--h-line-strong); background-color: var(--h-surface); color: var(--h-ink); }
 .hykl-key-btn:hover { border-color: var(--h-accent); }
 .hykl-key-btn kbd { font-family: inherit; font-weight: 700; color: var(--h-accent-text); }
-.hykl-key-hint { font-size: 10px; color: var(--h-muted); line-height: 1.4; }
+.hykl-key-hint { font-size: 11px; color: var(--h-muted); line-height: 1.4; }
 
 .hykl-help-overlay { display: none; position: absolute; inset: 0; z-index: 20; background-color: var(--h-bg); padding: 16px; overflow-y: auto; }
 .hykl-help-overlay.open { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-.hykl-help-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--h-line); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.hykl-help-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--h-line); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
 .hykl-help-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 20px; }
 .hykl-help-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--h-line); font-size: 11px; }
 .hykl-help-row kbd { font-family: inherit; color: var(--h-accent-text); font-weight: 700; }
-.hykl-help-note { font-size: 10px; color: var(--h-muted); }
+.hykl-help-note { font-size: 11px; color: var(--h-muted); }
 
 /* Benchmark & Arena Memory section (uses global core.css theme tokens) */
 .hykl-bench-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background-color: var(--line); }
 .hykl-bench-card { padding: 16px; background-color: var(--bg); min-width: 0; }
-.hykl-bench-title { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.hykl-bench-title { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); margin-bottom: 12px; }
 
 @media (min-width: 420px) and (max-width: 859px) {
   .hykl-theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
