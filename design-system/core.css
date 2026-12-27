@@ -6,12 +6,13 @@
   --line: #27292E;
   --line-strong: #3A3D45;
   --ink: #EEEDE8;
-  --muted: #8B8D94;
+  --muted: #9698A0;
   --wire: #23252A;
   --wire-strong: #353840;
   --accent: var(--ink);
   --accent-ink: var(--bg);
   --accent-text: var(--ink);
+  --shell-max: 1160px;
   --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
 }
 
@@ -20,11 +21,11 @@
   --surface: #FFFFFF;
   --surface-alt: #EFEFE9;
   --line: #DFDFD8;
-  --line-strong: #C6C6BC;
+  --line-strong: #C2C2B8;
   --ink: #141413;
-  --muted: #6E6D68;
+  --muted: #5C5B56;
   --wire: #E6E6DF;
-  --wire-strong: #CFCFC6;
+  --wire-strong: #C8C8BF;
   --accent: var(--ink);
   --accent-ink: var(--bg);
   --accent-text: var(--ink);
@@ -47,7 +48,7 @@ body {
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -104,9 +105,8 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   left: 12px;
   z-index: 200;
   padding: 6px 10px;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.01em;
   background-color: var(--accent);
   color: var(--accent-ink);
   border: 1px solid var(--accent);
@@ -128,7 +128,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 
 .shell {
   width: 100%;
-  max-width: 1180px;
+  max-width: var(--shell-max);
   margin: 0 auto;
 }
 
@@ -171,11 +171,11 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 }
 
 .brand-tag {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   border: 1px solid var(--line);
-  padding: 1px 5px;
-  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -183,10 +183,14 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   display: none;
   align-items: center;
   gap: 20px;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--muted);
+}
+
+.masthead-nav a {
+  transition: color 0.1s ease;
 }
 
 .masthead-nav a:hover {
@@ -210,9 +214,9 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 
 .theme-opt {
   padding: 4px 8px;
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--muted);
   border-right: 1px solid var(--line-strong);
   transition: background-color 0.1s ease, color 0.1s ease;
@@ -231,9 +235,9 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 
 .gh-link {
   padding: 4px 8px;
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   border: 1px solid var(--line-strong);
   color: var(--ink);
   background-color: var(--surface);
@@ -258,23 +262,21 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 }
 
 .hero-kicker {
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
   color: var(--muted);
   margin-bottom: 8px;
 }
 
-.hero-kicker span {
-  color: var(--accent-text);
-}
-
 .hero-title {
-  font-size: clamp(1.65rem, 5.2vw, 2.6rem);
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  margin-bottom: 10px;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 12px;
 }
 
 .hero-sub {
@@ -294,11 +296,11 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 7px 11px;
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   border: 1px solid var(--line-strong);
   background-color: var(--surface);
   color: var(--ink);
@@ -339,7 +341,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   padding: 6px 8px;
   background-color: var(--surface-alt);
   border-bottom: 1px solid var(--line);
-  font-size: 10px;
+  font-size: 11px;
   min-width: 0;
 }
 
@@ -352,8 +354,8 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 
 .ws-btn {
   min-width: 24px;
-  padding: 2px 8px;
-  font-size: 10px;
+  padding: 3px 8px;
+  font-size: 12px;
   color: var(--muted);
   border-right: 1px solid var(--line-strong);
   transition: background-color 0.1s ease, color 0.1s ease;
@@ -370,7 +372,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 .ws-btn.active {
   background-color: var(--accent);
   color: var(--accent-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .menubar-right {
@@ -380,7 +382,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   gap: 6px;
   min-width: 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .menubar-status {
@@ -392,7 +394,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 
 .menubar-status.is-warning {
   color: var(--accent-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .mini-icon-wrap {
@@ -463,10 +465,10 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 }
 
 .focus-hint {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   letter-spacing: 0.02em;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 /* Screenshot / Schematic Frame */
@@ -506,9 +508,8 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   background-color: var(--surface-alt);
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -522,7 +523,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 }
 
 .tele-cell {
-  padding: 14px 16px;
+  padding: 16px;
   background-color: var(--surface);
   min-width: 0;
 }
@@ -536,10 +537,10 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 }
 
 .tele-lbl {
-  margin-top: 3px;
-  font-size: 11px;
+  margin-top: 4px;
+  font-size: 12px;
   color: var(--muted);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 /* Sections */
@@ -553,27 +554,27 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 12px;
-  padding: 11px 16px;
+  padding: 12px 16px;
   background-color: var(--surface-alt);
   border-bottom: 1px solid var(--line);
 }
 
 .section-kicker {
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 .section-kicker span {
-  color: var(--accent-text);
+  color: var(--muted);
 }
 
 .section-meta {
-  font-size: 10px;
+  font-size: 11px;
+  line-height: 1.4;
   color: var(--muted);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   min-width: 0;
 }
 
@@ -606,14 +607,15 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 }
 
 .principle-title {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
-  margin-bottom: 6px;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  letter-spacing: -0.015em;
 }
 
 .principle-body {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.55;
 }
@@ -641,21 +643,21 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .install-title {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   overflow-wrap: anywhere;
 }
 
 .copy-btn {
-  font-size: 9px;
-  letter-spacing: 0.04em;
-  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 4px 8px;
   border: 1px solid var(--line-strong);
   color: var(--muted);
   background-color: var(--bg);
@@ -679,7 +681,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   padding: 11px;
   border: 1px solid var(--line);
   background-color: var(--bg);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
   color: var(--ink);
 }
@@ -700,7 +702,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 
 .install-note {
   padding: 12px 16px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
   border-top: 1px solid var(--line);
   background-color: var(--surface);
@@ -717,9 +719,9 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 .status-badge {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 9px;
-  line-height: 1.2;
-  padding: 1px 4px;
+  font-size: 11px;
+  line-height: 1.25;
+  padding: 2px 6px;
   border: 1px solid var(--line-strong);
   color: var(--muted);
   text-transform: uppercase;
@@ -745,7 +747,6 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 .status-badge[data-status="archived"] {
   border-color: var(--line);
   color: var(--muted);
-  opacity: 0.75;
 }
 
 /* Ecosystem Strip */
@@ -760,7 +761,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 16px;
   background-color: var(--surface);
   min-width: 0;
   transition: background-color 0.1s ease;
@@ -786,25 +787,27 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 }
 
 .eco-name {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .eco-desc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
-  margin-top: 2px;
-  line-height: 1.4;
+  margin-top: 4px;
+  line-height: 1.55;
 }
 
 .eco-arrow {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   white-space: nowrap;
   flex-shrink: 0;
   margin-left: auto;
@@ -818,11 +821,11 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 }
 
 .filter-btn {
-  padding: 4px 9px;
+  padding: 4px 10px;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--muted);
   border-right: 1px solid var(--line-strong);
   transition: background-color 0.1s ease, color 0.1s ease;
@@ -853,21 +856,12 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px 16px;
+  gap: 12px;
+  padding: 16px;
   background-color: var(--surface);
   color: var(--ink);
   min-width: 0;
-  transition: background-color 0.12s ease;
-}
-
-.hub-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid transparent;
-  pointer-events: none;
-  transition: border-color 0.12s ease;
+  transition: background-color 0.14s ease;
 }
 
 .hub-card:hover,
@@ -875,18 +869,8 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   background-color: var(--surface-alt);
 }
 
-.hub-card:hover::after,
-.hub-card:focus-visible::after {
-  border-color: var(--card-accent, var(--ink));
-}
-
 .hub-card.is-wip {
   background-color: var(--bg);
-}
-
-.hub-card.is-wip::after {
-  border: 1px dashed var(--line-strong);
-  inset: 6px;
 }
 
 .hub-card-top {
@@ -898,10 +882,11 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 
 .hub-index {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
   color: var(--muted);
-  transition: color 0.12s ease;
+  transition: color 0.14s ease;
 }
 
 .hub-card:hover .hub-index,
@@ -922,22 +907,29 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
 }
 
 .hub-card-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.25;
   letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .hub-card-stack {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .hub-card-desc {
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--muted);
-  line-height: 1.5;
   flex: 1;
 }
 
@@ -946,17 +938,16 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 
 .hub-open {
-  transition: color 0.12s ease;
+  transition: color 0.14s ease;
 }
 
 .hub-card:hover .hub-open,
@@ -971,10 +962,10 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   justify-content: space-between;
   align-items: center;
   gap: 8px 16px;
-  padding: 14px 16px;
-  font-size: 10px;
+  padding: 16px;
+  font-size: 11px;
   color: var(--muted);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .site-footer a {
@@ -1018,7 +1009,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .tele-cell {
-    padding: 18px 24px;
+    padding: 20px 24px;
   }
   .section-head {
     padding: 12px 24px;
@@ -1058,13 +1049,13 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .eco-card {
-    padding: 18px 24px;
+    padding: 20px 24px;
   }
   .hub-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .hub-card {
-    padding: 22px 24px;
+    padding: 20px 24px;
   }
   .site-footer {
     padding: 16px 24px;
@@ -1088,7 +1079,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
   .theme-opt,
   .gh-link {
     padding: 4px 6px;
-    font-size: 9.5px;
+    font-size: 12px;
   }
 }
 
@@ -1116,7 +1107,7 @@ header, main, footer, section, article, div, pre, nav, aside, figure {
     gap: 5px;
   }
   .menubar-status {
-    font-size: 9.5px;
+    font-size: 11px;
   }
   .tele-cell {
     padding: 12px;
