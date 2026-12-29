@@ -8,9 +8,9 @@
       "status": "active",
       "category": "window-manager",
       "order": 1,
-      "shortDesc": "BSP tiling window manager · C17 daemon + optional AppKit bar.",
+      "shortDesc": "BSP tiling window manager.",
       "stack": "C17 · AppKit",
-      "version": "v1.1.0",
+      "version": "v1.2.0",
       "palette": {
         "accent": "#2563EB",
         "accentInk": "#FFFFFF",
@@ -23,11 +23,11 @@
     },
     {
       "id": "hykl",
-      "name": "Hykl",
+      "name": "hykl",
       "status": "active",
       "category": "file-manager",
       "order": 2,
-      "shortDesc": "Dual-pane file manager · C17 core + AppKit UI.",
+      "shortDesc": "Dual-pane file manager.",
       "stack": "C17 · AppKit · Universal",
       "version": "v0.4.0",
       "palette": {
